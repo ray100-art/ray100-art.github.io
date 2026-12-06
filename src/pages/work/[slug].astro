@@ -39,7 +39,8 @@ const statusLabel: Record<Project['status'], string> = {
   <div class="wrap">
     <header class="case-head">
       <a class="back" href="/#work">Back to all work</a>
-      <h1>{p.name}</h1>
+      {p.category && <span class="eyebrow">{p.category}</span>}
+      <h1 style={`view-transition-name: title-${p.slug}`}>{p.name}</h1>
       <p class="tagline">{p.tagline}</p>
 
       <dl class="facts">
@@ -68,7 +69,13 @@ const statusLabel: Record<Project['status'], string> = {
     {
       p.image && (
         <a class="shot case-shot" href={p.live} aria-label={`Open ${p.name}`}>
-          <img src={p.image.src} alt={p.image.alt} width="1200" height="750" />
+          <img
+            src={p.image.src}
+            alt={p.image.alt}
+            width="1200"
+            height="750"
+            style={`view-transition-name: shot-${p.slug}`}
+          />
         </a>
       )
     }

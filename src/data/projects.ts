@@ -28,8 +28,12 @@ export interface Project {
   statusNote?: string;
   role?: string;
   stack: string[];
-  /** Homepage paragraph. */
+  /** Full paragraph, used on the project's own page and in search results. */
   summary: string;
+  /** Two-line version for home-page cards. */
+  blurb?: string;
+  /** Short label above the name on home-page cards, e.g. "AI · Healthcare". */
+  category?: string;
   highlights?: string[];
   live?: string;
   repos: Repo[];
@@ -44,6 +48,8 @@ const gh = (repo: string) => `https://github.com/ray100-art/${repo}`;
 export const projects: Project[] = [
   {
     slug: 'parknairobi',
+    category: 'Payments · Real-time',
+    blurb: 'Find a free bay on a live map, hold it for 15 minutes and pay with M-Pesa. Bay status comes straight from sensors.',
     name: 'ParkNairobi',
     tagline: 'Smart parking for Kenyan towns',
     kind: 'Web app and API',
@@ -101,6 +107,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'trainsmart',
+    category: 'Health systems',
+    blurb: 'Replaces an ageing national system: sessions, test scores, certificate approvals, and a public page to check any certificate.',
     name: 'TrainSMART',
     tagline: 'A registry for healthcare-worker training',
     kind: 'Web app and API',
@@ -149,6 +157,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'daktariassist',
+    category: 'AI · Healthcare',
+    blurb: 'A clinician enters a case. Safety scores run first, then an AI model reviews the diagnosis and suggests what else to rule out.',
     name: 'DaktariAssist',
     tagline: 'A second opinion for clinicians',
     kind: 'Web app',
@@ -203,6 +213,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'drip',
+    category: 'E-commerce',
+    blurb: '173 products, guest checkout with M-Pesa or cash on delivery, order tracking by link, and an admin console behind it.',
     name: 'DRIP',
     tagline: 'An online store',
     kind: 'Web app and API',
@@ -249,6 +261,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'hotellux',
+    category: 'Hospitality · Bookings',
+    blurb: 'Live room availability, bookings with airport transfers, self-service changes for guests and a dashboard for staff.',
     name: 'HotelLux Karen',
     tagline: 'Booking site for a garden hotel in Nairobi',
     kind: 'Web app and API',
@@ -313,6 +327,8 @@ export const projects: Project[] = [
   // In progress
   {
     slug: 'scoutbridge',
+    category: 'AI · Sport',
+    blurb: 'Football scouting from full-match evidence. Every rating shows how many actions it rests on and links to the clips behind it.',
     name: 'ScoutBridge AI',
     tagline: 'Football scouting built on match evidence',
     kind: 'Web platform',
@@ -383,6 +399,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'cryptobot',
+    category: 'Machine learning',
+    blurb: 'Trading research with strict testing. Seven models so far; none has beaten holding Bitcoin on unseen data, so it trades no money.',
     name: 'CryptoBot',
     tagline: 'A trading research system that is honest about its results',
     kind: 'Research system',

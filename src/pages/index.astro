@@ -20,6 +20,30 @@ const person = {
 };
 
 const pageFor = (slug: string) => `/work/${slug}/`;
+
+// The four kinds of work, each pointing at projects that show it.
+const capabilities: { area: string; text: string; examples: [string, string][] }[] = [
+  {
+    area: 'AI and LLMs',
+    text: 'Assistants that check what a model says before anyone relies on it.',
+    examples: [['DaktariAssist', pageFor('daktariassist')], ['Orchestrator', pageFor('orchestrator')]],
+  },
+  {
+    area: 'Machine learning',
+    text: 'Models tested on data they have never seen, with the results reported honestly.',
+    examples: [['CryptoBot', pageFor('cryptobot')]],
+  },
+  {
+    area: 'Automation',
+    text: 'WhatsApp chatbots for businesses, data pipelines, and builds that test and deploy themselves.',
+    examples: [['CryptoBot data pipeline', pageFor('cryptobot')], ["This site's CI/CD", 'https://github.com/ray100-art/ray100-art.github.io/actions']],
+  },
+  {
+    area: 'Mobile and web',
+    text: 'Android, React Native and web platforms, with M-Pesa payments and live updates built in.',
+    examples: [['ParkNairobi', pageFor('parknairobi')], ['DRIP', pageFor('drip')]],
+  },
+];
 const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
 ---
 
@@ -48,10 +72,31 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
       <dl class="glance" aria-label="At a glance">
         <div><dt>Live projects</dt><dd>5 you can open and try, <a href="#work">listed below</a></dd></div>
         <div><dt>Languages</dt><dd>Python, Java, Kotlin, TypeScript, JavaScript, C, C++, SQL</dd></div>
-        <div><dt>Areas</dt><dd>AI and LLMs, machine learning, automation, Android and React Native, web platforms</dd></div>
+        <div>
+          <dt>Experience</dt><dd>Software Engineer at Global Solutions (UK, remote). Freelance on Upwork since 2024.</dd>
+        </div>
         <div><dt>Location</dt><dd>Kenya, EAT (UTC+3), working hours overlap with the UK and Europe</dd></div>
         <div><dt>Education</dt><dd>BSc Computer Science, Chuka University</dd></div>
       </dl>
+    </div>
+
+    <div class="wrap">
+      <h2 class="visually-hidden">What I work on</h2>
+      <ul class="caps">
+        {
+          capabilities.map((c) => (
+            <li data-reveal>
+              <span class="eyebrow">{c.area}</span>
+              <p>{c.text}</p>
+              <span class="caps-see">
+                {c.examples.map(([name, href]) => (
+                  <a href={href}>{name}</a>
+                ))}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 
@@ -64,8 +109,8 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
 
       {
         featured.map((p, i) => (
-          <article class="feature" id={p.slug}>
-            <a class="shot" href={p.live} aria-label={`Open ${p.name}`}>
+          <article class:list={['feature', { flip: i % 2 === 1 }]} id={p.slug} data-reveal>
+            <a class="shot" href={pageFor(p.slug)} aria-label={`How ${p.name} works`}>
               <img
                 src={p.image!.src}
                 alt={p.image!.alt}
@@ -73,20 +118,31 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
                 height="750"
                 loading={i === 0 ? 'eager' : 'lazy'}
                 decoding="async"
+                style={`view-transition-name: shot-${p.slug}`}
               />
             </a>
             <div>
+              {p.category && <span class="eyebrow">{p.category}</span>}
               <h3>
-                <a href={pageFor(p.slug)}>{p.name}</a>
+                <a href={pageFor(p.slug)} style={`view-transition-name: title-${p.slug}`}>
+                  {p.name}
+                </a>
               </h3>
               <p class="tagline">{p.tagline}</p>
-              <p>{p.summary}</p>
-              <p class="stack">{p.stack.join(' · ')}</p>
+              <p class="blurb">{p.blurb ?? p.summary}</p>
+              <ul class="tags" aria-label="Built with">
+                {p.stack.slice(0, 5).map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
               <div class="actions">
                 <a class="btn btn-primary btn-sm" href={p.live}>Open live site</a>
                 <a href={pageFor(p.slug)}>How it works</a>
-                <RepoLinks repos={p.repos} />
               </div>
+              <p class="code-links">
+                <span>Code</span>
+                <RepoLinks repos={p.repos} />
+              </p>
               <p class="note">
                 {p.disclaimer && <>{p.disclaimer} </>}Free hosting: the first load can take up to a minute.
               </p>
@@ -106,15 +162,20 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
       <ul class="progress-list">
         {
           inProgress.map((p) => (
-            <li>
+            <li data-reveal>
               <div>
+                {p.category && <span class="eyebrow">{p.category}</span>}
                 <h3>{hasPage(p) ? <a href={pageFor(p.slug)}>{p.name}</a> : p.name}</h3>
                 <p class="tagline">{p.tagline}</p>
               </div>
               <div>
-                <p>{p.summary}</p>
+                <p>{p.blurb ?? p.summary}</p>
                 {p.statusNote && <span class="status">{p.statusNote}</span>}
-                <p class="stack">{p.stack.join(' · ')}</p>
+                <ul class="tags" aria-label="Built with">
+                  {p.stack.slice(0, 5).map((t) => (
+                    <li>{t}</li>
+                  ))}
+                </ul>
                 <div class="actions">
                   {hasPage(p) && <a href={pageFor(p.slug)}>Read more</a>}
                   <RepoLinks repos={p.repos} />
