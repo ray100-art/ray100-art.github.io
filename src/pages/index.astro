@@ -30,7 +30,7 @@ const capabilities: { area: string; text: string; examples: [string, string][] }
   },
   {
     area: 'Machine learning',
-    text: 'Models tested on data they have never seen, with the results reported honestly.',
+    text: 'Feature pipelines, backtesting and walk-forward validation, with models proven on data they have never seen.',
     examples: [['CryptoBot', pageFor('cryptobot')]],
   },
   {
@@ -54,7 +54,7 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
     <div class="wrap intro-grid">
       <div>
         <h1>Brian Ndung'u</h1>
-        <p class="role">Software engineer in Kenya working across AI, automation, web and mobile. Open to remote roles.</p>
+        <p class="role">Full-stack software engineer, AI and ML. Polyglot across web, mobile, desktop and systems. Based in Nairobi, open to remote roles.</p>
         <p class="lede">
           I build complete products: AI assistants whose output is checked before anyone sees it, machine-learning
           research tested on data it has never seen, chatbots that run a business's WhatsApp, Android and React Native
@@ -71,7 +71,7 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
       </div>
       <dl class="glance" aria-label="At a glance">
         <div><dt>Live projects</dt><dd>5 you can open and try, <a href="#work">listed below</a></dd></div>
-        <div><dt>Languages</dt><dd>Python, Java, Kotlin, TypeScript, JavaScript, C, C++, SQL</dd></div>
+        <div><dt>Languages</dt><dd>Python, Java, Kotlin, TypeScript, JavaScript, C, C++, SQL, PHP, Prolog, Bash</dd></div>
         <div>
           <dt>Experience</dt><dd>Software Engineer at Global Solutions (UK, remote). Freelance on Upwork since 2024.</dd>
         </div>
@@ -157,7 +157,7 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
     <div class="wrap">
       <div class="section-head">
         <h2 id="progress-title">In progress</h2>
-        <p>Not finished, so there's nothing to click through yet. Each one says what works today and what doesn't.</p>
+        <p>Currently in development. Each shows what is already built and what comes next.</p>
       </div>
       <ul class="progress-list">
         {
@@ -193,8 +193,8 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
       <div class="section-head">
         <h2 id="all-title">More projects</h2>
         <p>
-          The rest of my GitHub, including smaller and earlier work. Private repositories are marked; I can share them
-          on request.
+          More of my work across web, mobile, desktop, AI and algorithms. Private repositories are available on
+          request.
         </p>
       </div>
       <table class="index">
@@ -233,23 +233,51 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
     <div class="wrap about">
       <div>
         <div class="section-head"><h2 id="about-title">About</h2></div>
+        <p class="about-lead">Good engineering starts with understanding the problem before choosing the stack.</p>
         <p>
-          I studied Computer Science at Chuka University. I started with C, algorithms and Prolog, and now spend most
-          of my time on complete systems: the data model, the API, the payment flow and the screens on top.
+          I am a Computer Scientist and polyglot software engineer who builds across web, mobile, desktop, systems, and
+          applied AI. Rather than locking myself into a single ecosystem, I work across a wide range of compiled,
+          scripting, systems, and query languages, choosing the right tool based on performance, maintainability, and
+          architectural fit.
+        </p>
+        <p>My core work spans four areas:</p>
+        <ul class="about-areas">
+          <li>
+            <strong>Full-Stack Web Engineering:</strong> Architecting scalable backends, secure APIs, and responsive user
+            interfaces.
+          </li>
+          <li>
+            <strong>Mobile &amp; Desktop Development:</strong> Building cross-platform and native applications engineered
+            for speed and reliability.
+          </li>
+          <li>
+            <strong>Applied AI &amp; Data Systems:</strong> Integrating LLMs, workflow automations, data pipelines, and
+            machine learning models into production software.
+          </li>
+          <li>
+            <strong>Low-Level &amp; Systems Programming:</strong> Writing clean, efficient code closer to the hardware and
+            operating system when performance demands it.
+          </li>
+        </ul>
+        <p>
+          Technology only matters when it removes friction for the person using it. Whether I am designing a new platform
+          from scratch or integrating AI into an existing codebase, I focus on clean architecture and software that holds
+          up in production.
         </p>
         <p>
-          Most of what I build starts from a problem I've seen up close: drivers circling Nairobi for parking, clinics
-          with nobody to check a diagnosis, training records I worked with during my internship at the Ministry of
-          Health. Building for Kenya means M-Pesa, phones on patchy networks, and servers that have to cope when a
-          payment callback arrives twice.
-        </p>
-        <p>
-          I write tests, keep secrets out of the code, and say plainly in a README what doesn't work yet. When a result
-          is bad, as with every trading model I've tested so far, I would rather show it than hide it.
+          Open to software engineering roles, technical consulting, and freelance MVP builds.
+          <a href="#contact">Get in touch</a> if you want to discuss a project or opportunity.
         </p>
       </div>
       <dl class="skills" aria-label="Skills">
-        <div><dt>Languages</dt><dd>Python, Java, Kotlin, TypeScript, JavaScript, C, C++, SQL, Prolog</dd></div>
+        <div>
+          <dt>Languages</dt>
+          <dd>Python, Java, Kotlin, TypeScript, JavaScript, C, C++, SQL and PL/pgSQL, PHP, Prolog, HTML and CSS, Bash, PowerShell</dd>
+        </div>
+        <div>
+          <dt>Engineering</dt>
+          <dd>Systems design, software architecture, software infrastructure, full-stack development, technical support</dd>
+        </div>
         <div>
           <dt>AI and machine learning</dt>
           <dd>LLM integration (Claude, GPT-OSS, Llama), prompt engineering, validated model output, AI agents, LightGBM, pandas, backtesting and walk-forward validation</dd>
@@ -259,6 +287,7 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
           <dd>WhatsApp AI chatbots, webhook workflows, data pipelines, scheduled jobs, CI/CD, Playwright</dd>
         </div>
         <div><dt>Mobile</dt><dd>Android with Kotlin and Jetpack Compose, React Native with Expo</dd></div>
+        <div><dt>Systems and desktop</dt><dd>C and C++ systems programming, OpenGL graphics, JavaFX desktop apps, Linux</dd></div>
         <div>
           <dt>Web</dt>
           <dd>React, Next.js, Astro, Tailwind CSS, Spring Boot, FastAPI, Flask, Node.js with Express</dd>

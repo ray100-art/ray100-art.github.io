@@ -9,7 +9,7 @@
 <title>Brian Ndung'u · CV</title>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-  @page { size: A4; margin: 13mm 15mm 12mm; }
+  @page { size: A4; margin: 12mm 15mm 10mm; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: 'Public Sans', 'Segoe UI', sans-serif; font-size: 9.5pt; line-height: 1.4; color: #1b1b1f; }
   a { color: inherit; text-decoration: none; }
@@ -20,14 +20,14 @@
   .contact { font-size: 8.8pt; color: #3c3c42; margin: 0; }
   .contact span + span::before { content: '|'; margin: 0 7px; color: #a0a0a8; }
 
-  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.09em; color: #0a4d9c; margin: 13px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #c9c9cf; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.09em; color: #0a4d9c; margin: 11px 0 5px; padding-bottom: 3px; border-bottom: 1px solid #c9c9cf; }
   p { margin: 0 0 5px; }
 
   .skills { display: grid; grid-template-columns: 150px 1fr; gap: 3px 12px; margin: 0; }
   .skills dt { font-weight: 600; }
   .skills dd { margin: 0; color: #2c2c32; }
 
-  .job { margin-bottom: 9px; break-inside: avoid; }
+  .job { margin-bottom: 7px; break-inside: avoid; }
   .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .job-head strong { font-size: 10pt; }
   .when { font-size: 8.8pt; color: #55555d; white-space: nowrap; font-weight: 500; }
@@ -41,9 +41,9 @@
 <body>
   <header>
     <h1>BRIAN NDUNG'U</h1>
-    <p class="title">Software Engineer · AI &amp; Automation · Web &amp; Mobile</p>
+    <p class="title">Full-Stack Software Engineer · AI &amp; ML · Web, Mobile, Desktop &amp; Systems</p>
     <p class="contact">
-      <span>Kenya (EAT, UTC+3) · Open to remote work</span>
+      <span>Nairobi, Kenya (EAT, UTC+3) · Open to remote work</span>
       <span><a href="tel:+254113544825">+254 113 544 825</a></span>
       <span><a href="mailto:ndungub058@gmail.com">ndungub058@gmail.com</a></span>
     </p>
@@ -56,8 +56,8 @@
 
   <h2>Professional Summary</h2>
   <p>
-    Software engineer working across AI, automation, web and mobile. I build products end to end, from data model
-    and backend logic to the interface people use, and take them through testing and deployment. My work includes
+    Computer Scientist and polyglot software engineer building across web, mobile, desktop, systems and applied AI,
+    choosing the right language and tool for performance, maintainability and architectural fit. My work includes
     LLM-powered assistants with validated output, machine-learning research with strict out-of-sample testing,
     business chatbots, Android and React Native apps, and production web platforms with M-Pesa payments and
     real-time updates. I work remotely with international clients and teams, and I am comfortable owning a feature
@@ -66,7 +66,8 @@
 
   <h2>Technical Skills</h2>
   <dl class="skills">
-    <dt>Programming languages</dt><dd>Python, Java, Kotlin, TypeScript, JavaScript, C, C++, SQL, Prolog, HTML/CSS</dd>
+    <dt>Programming languages</dt><dd>Python, Java, Kotlin, TypeScript, JavaScript, C, C++, SQL and PL/pgSQL, PHP, Prolog, HTML/CSS, Bash, PowerShell</dd>
+    <dt>Engineering</dt><dd>Systems design, software architecture, software infrastructure, full-stack development, technical support</dd>
     <dt>AI and machine learning</dt><dd>LLM integration (Claude, GPT-OSS, Llama), prompt engineering, structured and validated model output, AI agents and tool use, LightGBM, pandas, feature engineering, backtesting and walk-forward validation, model evaluation, rule-based expert systems</dd>
     <dt>Automation</dt><dd>AI chatbots on the WhatsApp Cloud API, webhook-driven workflows, data pipelines and scheduled jobs, CI/CD with GitHub Actions, browser test automation with Playwright</dd>
     <dt>Mobile development</dt><dd>Android (Kotlin, Jetpack Compose, Java), React Native with Expo, secure on-device storage (Android Keystore)</dd>
@@ -75,7 +76,8 @@
     <dt>Cloud and DevOps</dt><dd>Docker, GitHub Actions, Render, Netlify, Vercel, GitHub Pages, Linux, Nginx</dd>
     <dt>Security</dt><dd>JWT and role-based access, TOTP two-factor sign-in, CSRF protection, rate limiting, encryption of stored secrets, audit logging</dd>
     <dt>Integrations</dt><dd>M-Pesa Daraja (STK Push), WhatsApp Cloud API, Google Sign-In, Binance market data, transactional email</dd>
-    <dt>Other</dt><dd>Desktop apps (JavaFX), computer graphics (OpenGL), testing (JUnit, pytest, Vitest), Git, Agile delivery</dd>
+    <dt>Systems and desktop</dt><dd>C and C++ systems programming, OpenGL graphics, JavaFX desktop apps, Linux</dd>
+    <dt>Testing and process</dt><dd>JUnit, pytest, Vitest, Playwright, Git, code review, Agile delivery</dd>
   </dl>
 
   <h2>Professional Experience</h2>
@@ -89,8 +91,8 @@
     </ul>
   </div>
   <div class="job">
-    <div class="job-head"><strong>Software Engineering Intern</strong><span class="when">Apr 2026 – Sep 2026</span></div>
-    <p class="org">Ministry of Health, Kenya</p>
+    <div class="job-head"><strong>Software Engineer</strong><span class="when">May 2026 – Aug 2026</span></div>
+    <p class="org">Ministry of Health, Kenya · Internship · Nairobi (On-site)</p>
     <ul>
       <li>Supported health information systems used for training, patient and facility records.</li>
       <li>Worked with the HIV-programme training registry and proposed a modern replacement, which I then built as TrainSMART.</li>
@@ -121,7 +123,7 @@
     <p class="tech">Python, pandas, LightGBM, Binance and macro data sources</p>
     <ul>
       <li>Data pipeline across price, funding, on-chain, news-attention and macro data, free of survivorship and look-ahead bias.</li>
-      <li>Backtester with fees and slippage; seven models tested walk-forward with a single untouched holdout, reported honestly when they failed.</li>
+      <li>Cost-aware backtester and walk-forward validation across seven LightGBM models, with an untouched holdout that a model must clear before it trades real capital.</li>
     </ul>
   </div>
   <div class="job">

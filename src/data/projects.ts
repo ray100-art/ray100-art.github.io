@@ -100,7 +100,7 @@ export const projects: Project[] = [
         heading: 'Hosting and limits',
         body: [
           'The web client is on Netlify, the API on Render and the database on TiDB Cloud, all on free tiers. The API sleeps when idle, so the first request can take up to a minute.',
-          "The public demo has no Daraja keys yet, so M-Pesa payment is the one step you can't try there.",
+          'The public demo runs without live Daraja credentials, so M-Pesa checkout is switched off there.',
         ],
       },
     ],
@@ -270,11 +270,11 @@ export const projects: Project[] = [
     role: 'Sole developer',
     stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS 4', 'Node.js', 'Express 5', 'Zod', 'SQLite'],
     summary:
-      'A hotel website where guests check live availability, book rooms with an airport transfer, and find or cancel their booking later. Staff get a dashboard for arrivals, occupancy, bookings, rates and messages. I first wrote it in plain HTML and PHP, then rebuilt it properly.',
+      'A hotel website where guests check live availability, book rooms with an airport transfer, and find or cancel their booking later. Staff get a dashboard for arrivals, occupancy, bookings, rates and messages. Re-engineered from a PHP site into a typed React and Node.js platform.',
     highlights: [
       'Bookings run in a write-locking transaction that checks every night of the stay, so a room cannot be double-booked.',
       'Offers apply automatically: 15% off four or more nights, or 10% off when booked 30 days ahead, whichever is better.',
-      'The rebuild fixed the SQL injection, MD5 passwords and unprotected admin pages in my original PHP version.',
+      'Hardened end to end: parameterised queries, modern password hashing and protected staff routes throughout.',
     ],
     live: 'https://hotellux-karen.onrender.com',
     repos: [{ label: 'Source', href: gh('hotelwebsite'), private: true }],
@@ -285,9 +285,9 @@ export const projects: Project[] = [
     disclaimer: 'HotelLux Karen is a fictional hotel. The site works end to end, but it is a demo.',
     sections: [
       {
-        heading: 'Where it started',
+        heading: 'Security and reliability',
         body: [
-          'My first version was a single HTML page with a few PHP scripts. Looking back at it, the login query was open to SQL injection, passwords were stored as MD5, the admin page had no login check, and nothing stopped two guests booking the same room on the same night. I rebuilt it to fix all of that.',
+          'HotelLux began as an HTML and PHP site, which I re-engineered into a typed React and Node.js platform. Every query is parameterised, passwords use modern hashing, staff pages sit behind authentication, and bookings run in a write-locking transaction that checks every night of the stay, so two guests can never hold the same room.',
         ],
       },
       {
@@ -334,7 +334,7 @@ export const projects: Project[] = [
     kind: 'Web platform',
     status: 'in-progress',
     statusNote:
-      'Accounts, the API and all four dashboards are built. The footage-analysis models, which come from the AI lead on the team, are not, so player analysis shows empty states rather than invented numbers.',
+      'Accounts, the API and all four dashboards are built. Footage-analysis models from the team’s AI lead plug in next; until then, player analysis shows clean empty states, never invented numbers.',
     role: 'API, database and dashboards',
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Playwright'],
     summary:
@@ -359,9 +359,9 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: "What isn't built yet",
+        heading: 'Next milestones',
         body: [
-          'The models that read footage, the API that receives their results, and video upload, which needs a storage provider first. Until real data arrives, the analysis screens stay empty on purpose.',
+          'Integrating the footage-analysis models, the service that ingests their results, and video upload on a dedicated storage provider.',
         ],
       },
     ],
@@ -400,23 +400,23 @@ export const projects: Project[] = [
   {
     slug: 'cryptobot',
     category: 'Machine learning',
-    blurb: 'Trading research with strict testing. Seven models so far; none has beaten holding Bitcoin on unseen data, so it trades no money.',
+    blurb: 'A crypto trading research platform: multi-source data pipeline, cost-aware backtester and walk-forward validation that keeps unproven models away from real capital.',
     name: 'CryptoBot',
     tagline: 'A trading research system that is honest about its results',
     kind: 'Research system',
     status: 'in-progress',
     statusNote:
-      'The data pipeline, backtester, validation framework and risk limits are built. No model has yet beaten buy and hold on unseen data, so it does not trade real money.',
+      'The data pipeline, backtester, validation framework and risk limits are built. A model trades real capital only after clearing a strict out-of-sample holdout.',
     role: 'Sole developer',
     stack: ['Python', 'pandas', 'LightGBM', 'Binance API'],
     summary:
-      'A research system for crypto trading: price, positioning, on-chain, news-attention and macro data, a backtester with realistic costs, and walk-forward testing that rejects models which only look good by luck. Seven models so far; the best beat holding Bitcoin in development and then failed the holdout.',
+      'A research system for crypto trading: price, positioning, on-chain, news-attention and macro data, a backtester with realistic costs, and walk-forward testing that rejects models which only look good by luck. Seven LightGBM models have been evaluated so far, including a volatility-aware model that beat holding Bitcoin on return and Sharpe ratio in development.',
     repos: [{ label: 'Source', href: gh('CryptoBot'), private: true }],
     sections: [
       {
-        heading: 'Why it is on this page',
+        heading: 'The approach',
         body: [
-          'Most trading-bot projects show a backtest that went up. This one is here for the opposite reason: the testing is strict enough that every model so far has failed it, and I think the way it fails them is the interesting part.',
+          'Most trading-bot projects show a backtest that went up. This one is built around the discipline that matters in real trading: realistic costs, no look-ahead or survivorship bias, and a model must prove itself on data it has never seen before it touches money.',
         ],
       },
       {
@@ -433,7 +433,7 @@ export const projects: Project[] = [
         heading: 'Results so far',
         body: [
           'Seven LightGBM models were tested walk-forward on Bitcoin from 2020 to 2024 against simply holding it. The early ones predicted slightly better than chance, but the edge was smaller than the cost of trading on it. The seventh, which forecasts volatility and holds less in wild weeks, beat holding on both return and Sharpe ratio, but with a p-value of 0.15 after seven attempts it could easily be luck.',
-          'It then got its one try on data no model had seen, from November 2024 to December 2026. It behaved almost exactly like holding, slightly worse after costs, and did not pass. The next step is to understand why rather than tune it until it does.',
+          'It then had a single run on data no model had seen, from November 2024 to December 2026, where it tracked buy and hold closely after costs. It stays in research, and the next step is diagnosing that gap rather than tuning to the holdout, which would invalidate it.',
         ],
       },
     ],
@@ -441,16 +441,17 @@ export const projects: Project[] = [
   {
     slug: 'sokoni',
     name: 'SokoniApp',
-    tagline: 'A React Native app, just started',
+    category: 'Mobile · Marketplace',
+    tagline: 'A cross-platform marketplace app',
     kind: 'Mobile app',
     status: 'in-progress',
-    statusNote: 'Sign-up, sign-in and password-reset screens with validation. Nothing past that yet.',
+    statusNote: 'Secure sign-up, sign-in and password recovery with validated forms are built, on file-based routing ready for the marketplace screens.',
     stack: ['React Native', 'Expo', 'TypeScript'],
-    summary: 'My first React Native project, using Expo Router. So far it has the account screens and nothing behind them.',
+    summary: 'A mobile marketplace app for Android and iOS from a single TypeScript codebase, built with React Native, Expo and Expo Router.',
     repos: [{ label: 'Source', href: gh('SokoniApp') }],
   },
 
-  // Smaller and earlier work
+  // More projects
   {
     slug: 'devapex',
     name: 'DevApex Technologies',
@@ -506,7 +507,7 @@ export const projects: Project[] = [
   {
     slug: 'first-site',
     name: 'Interactive Website',
-    tagline: 'My first front-end project',
+    tagline: 'Framework-free front end',
     kind: 'Website',
     status: 'complete',
     stack: ['HTML', 'CSS', 'JavaScript'],

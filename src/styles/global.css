@@ -155,6 +155,9 @@ a:hover { color: var(--accent-ink); text-decoration-thickness: 2px; }
 /* About */
 .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; }
 .about p { font-size: 18px; color: var(--ink-2); }
+.about .about-lead { font-size: 21px; line-height: 1.45; color: var(--ink); font-weight: 600; letter-spacing: -0.01em; }
+.about-areas { padding-left: 20px; display: grid; gap: 10px; margin: 0 0 1em; font-size: 17px; color: var(--ink-2); }
+.about-areas strong { color: var(--ink); font-weight: 600; }
 .skills { margin: 0; display: grid; gap: 16px; }
 .skills div { border-top: 1px solid var(--line); padding-top: 12px; }
 .skills dt { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
