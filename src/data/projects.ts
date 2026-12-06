@@ -509,7 +509,11 @@ export const projects: Project[] = [
 ];
 
 export const featured = projects.filter((p) => p.status === 'live' && p.image);
-export const inProgress = projects.filter((p) => p.status === 'in-progress');
+/** Unfinished work shown on the home page; the rest stays in the "More projects" table. */
+const inProgressOnHome = ['scoutbridge', 'cryptobot'];
+export const inProgress = projects.filter((p) => p.status === 'in-progress' && inProgressOnHome.includes(p.slug));
+/** Everything not already shown in "Selected work" or "In progress". */
+export const more = projects.filter((p) => !featured.includes(p) && !inProgress.includes(p));
 export const withPage = projects.filter((p) => p.sections && p.sections.length > 0);
 
 export const contact = {
@@ -518,4 +522,5 @@ export const contact = {
   whatsapp: 'https://wa.me/254113544825',
   linkedin: 'https://www.linkedin.com/in/brian-ndung-u-7a0a31345/',
   github: 'https://github.com/ray100-art',
+  cv: '/Brian-Ndungu-CV.pdf',
 } as const;

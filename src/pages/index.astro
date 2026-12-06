@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import RepoLinks from '../components/RepoLinks.astro';
-import { projects, featured, inProgress, contact } from '../data/projects';
+import { projects, featured, inProgress, more, contact } from '../data/projects';
 
 const description =
   "Brian Ndung'u is a software engineer in Kenya who builds web applications, APIs and M-Pesa payment flows in Java, Python and TypeScript.";
@@ -27,19 +27,30 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
 
   <div class="intro">
-    <div class="wrap">
-      <h1>Brian Ndung'u</h1>
-      <p class="role">Software engineer, Kenya</p>
-      <p class="lede">
-        I build web applications from the database up: the data model, the API, the payment flow and the screens
-        people use. Most of my work is in Java with Spring Boot, Python with FastAPI, and TypeScript with React.
-      </p>
-      <p class="lede">Five of the projects below are live, so you can open them and try them.</p>
-      <div class="inline-links">
-        <a href={`mailto:${contact.email}`}>{contact.email}</a>
-        <a href={contact.github}>GitHub</a>
-        <a href={contact.linkedin}>LinkedIn</a>
+    <div class="wrap intro-grid">
+      <div>
+        <h1>Brian Ndung'u</h1>
+        <p class="role">Backend and full-stack software engineer in Kenya, open to remote roles</p>
+        <p class="lede">
+          I build web applications from the database up: the data model, the API, the payment flow and the screens
+          people use. Most of my work is in Java with Spring Boot, Python with FastAPI, and TypeScript with React.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href={contact.cv} download>Download CV <span class="btn-meta">PDF</span></a>
+          <a class="btn" href={`mailto:${contact.email}`}>Email me</a>
+          <span class="cta-links">
+            <a href={contact.github}>GitHub</a>
+            <a href={contact.linkedin}>LinkedIn</a>
+          </span>
+        </div>
       </div>
+      <dl class="glance" aria-label="At a glance">
+        <div><dt>Live projects</dt><dd>5 you can open and try, <a href="#work">listed below</a></dd></div>
+        <div><dt>Core stack</dt><dd>Java and Spring Boot, Python and FastAPI, TypeScript and React</dd></div>
+        <div><dt>Strengths</dt><dd>APIs and data models, M-Pesa payments, auth and security, testing</dd></div>
+        <div><dt>Location</dt><dd>Kenya, EAT (UTC+3), working hours overlap with the UK and Europe</dd></div>
+        <div><dt>Education</dt><dd>Computer Science, Chuka University</dd></div>
+      </dl>
     </div>
   </div>
 
@@ -47,9 +58,7 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
     <div class="wrap">
       <div class="section-head">
         <h2 id="work-title">Selected work</h2>
-        <p>
-          These run on free hosting. If one is slow to open, its server is waking up, which can take up to a minute.
-        </p>
+        <p>Each one is deployed: open it and try it, or read how it works.</p>
       </div>
 
       {
@@ -71,20 +80,15 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
               </h3>
               <p class="tagline">{p.tagline}</p>
               <p>{p.summary}</p>
-              {p.highlights && (
-                <ul>
-                  {p.highlights.map((h) => (
-                    <li>{h}</li>
-                  ))}
-                </ul>
-              )}
               <p class="stack">{p.stack.join(' · ')}</p>
               <div class="actions">
-                <a href={p.live}>Live site</a>
+                <a class="btn btn-primary btn-sm" href={p.live}>Open live site</a>
                 <a href={pageFor(p.slug)}>How it works</a>
                 <RepoLinks repos={p.repos} />
               </div>
-              {p.disclaimer && <p class="note">{p.disclaimer}</p>}
+              <p class="note">
+                {p.disclaimer && <>{p.disclaimer} </>}Free hosting: the first load can take up to a minute.
+              </p>
             </div>
           </article>
         ))
@@ -125,9 +129,9 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
   <section class="section" id="projects" aria-labelledby="all-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="all-title">All projects</h2>
+        <h2 id="all-title">More projects</h2>
         <p>
-          Everything on my GitHub, including smaller and earlier work. Private repositories are marked; I can share them
+          The rest of my GitHub, including smaller and earlier work. Private repositories are marked; I can share them
           on request.
         </p>
       </div>
@@ -142,7 +146,7 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
         </thead>
         <tbody>
           {
-            projects.map((p) => (
+            more.map((p) => (
               <tr>
                 <td>
                   {p.name}

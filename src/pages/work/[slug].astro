@@ -76,6 +76,18 @@ const statusLabel: Record<Project['status'], string> = {
     <article class="case-body">
       <p class="summary">{p.summary}</p>
       {p.statusNote && <p class="status">{p.statusNote}</p>}
+      {
+        p.highlights && (
+          <>
+            <h2>Highlights</h2>
+            <ul>
+              {p.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          </>
+        )
+      }
 
       {
         p.sections!.map((s) => (

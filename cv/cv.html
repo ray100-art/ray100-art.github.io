@@ -1,0 +1,122 @@
+<!doctype html>
+<!--
+  Source for public/Brian-Ndungu-CV.pdf. Every claim here also appears on the portfolio
+  and was checked against the project code. Rebuild the PDF with:  node cv/build.mjs
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Brian Ndung'u · CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 11mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Public Sans', 'Segoe UI', sans-serif; font-size: 9.3pt; line-height: 1.36; color: #17171a; }
+  a { color: #0a58b8; text-decoration: none; }
+  h1 { font-size: 21pt; margin: 0; letter-spacing: -0.01em; }
+  .role { font-size: 11pt; color: #3c3c42; margin: 2px 0 6px; }
+  .contact { color: #3c3c42; font-size: 9pt; }
+  .contact span + span::before { content: '·'; margin: 0 6px; color: #9a9aa2; }
+  h2 { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; color: #6b6b73; margin: 11px 0 5px; padding-bottom: 2px; border-bottom: 1px solid #e3e3de; }
+  p { margin: 0 0 6px; }
+  .item { margin-bottom: 7px; break-inside: avoid; }
+  .item-head { display: flex; justify-content: space-between; gap: 12px; }
+  .item-head strong { font-size: 10pt; }
+  .item-head .right { color: #6b6b73; font-size: 8.8pt; white-space: nowrap; }
+  .stack { color: #6b6b73; font-size: 8.8pt; margin: 1px 0 3px; }
+  ul { margin: 2px 0 0; padding-left: 15px; }
+  li { margin-bottom: 1px; }
+  .skills { display: grid; grid-template-columns: 128px 1fr; gap: 2px 12px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Brian Ndung'u</h1>
+    <p class="role">Software Engineer · Backend and full-stack</p>
+    <p class="contact">
+      <span>Kenya (EAT, UTC+3), open to remote roles</span>
+      <span><a href="mailto:ndungub058@gmail.com">ndungub058@gmail.com</a></span>
+      <span>+254 113 544 825</span>
+    </p>
+    <p class="contact">
+      <span><a href="https://ray100-art.github.io">ray100-art.github.io</a></span>
+      <span><a href="https://github.com/ray100-art">github.com/ray100-art</a></span>
+      <span><a href="https://www.linkedin.com/in/brian-ndung-u-7a0a31345/">linkedin.com/in/brian-ndung-u-7a0a31345</a></span>
+    </p>
+  </header>
+
+  <h2>Summary</h2>
+  <p>
+    Software engineer who builds web applications from the database up: the data model, the API, the payment flow
+    and the screens people use. Most of my work is in Java with Spring Boot, Python with FastAPI, and TypeScript with
+    React. I have five applications deployed and running, including M-Pesa payments, live updates over WebSockets
+    and a clinical tool that validates language-model output before showing it.
+  </p>
+
+  <h2>Experience</h2>
+  <div class="item">
+    <div class="item-head"><strong>Software Engineering Intern, Ministry of Health, Kenya</strong><span class="right">Apr 2026 – Sep 2026</span></div>
+    <p>
+      Worked with the registry for HIV-programme training records. Seeing its limits led me to design and build
+      TrainSMART (below) on my own time as a proposed replacement.
+    </p>
+  </div>
+
+  <h2>Projects (live)</h2>
+  <div class="item">
+    <div class="item-head"><strong>ParkNairobi: smart parking for Kenyan towns</strong><a class="right" href="https://parknairobi.netlify.app">parknairobi.netlify.app</a></div>
+    <p class="stack">Java 21, Spring Boot 3, MySQL, STOMP over WebSocket, Leaflet, Docker, Flyway</p>
+    <ul>
+      <li>Drivers find a free bay on a live map, hold it for 15 minutes and pay with M-Pesa STK Push; sensor events update every open map over WebSockets.</li>
+      <li>Idempotent M-Pesa callbacks, so a repeated callback cannot settle a payment twice; JWT roles checked on both REST and WebSocket channels.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>TrainSMART: registry for healthcare-worker training</strong><a class="right" href="https://trainsmart-fronted.vercel.app">trainsmart-fronted.vercel.app</a></div>
+    <p class="stack">Python, FastAPI, PostgreSQL, SQLAlchemy 2, Alembic, React 19, TypeScript, TanStack Query</p>
+    <ul>
+      <li>Training sessions, attendance, test scores, a certificate approval pipeline and public certificate verification.</li>
+      <li>Six roles with county and site data scoping, cookie-based JWT with CSRF protection, optional TOTP 2FA, audit log, 28 pytest tests.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>DaktariAssist: a second opinion for clinicians</strong><a class="right" href="https://daktariassist.onrender.com">daktariassist.onrender.com</a></div>
+    <p class="stack">Java 21, Spring Boot 4, Groq (GPT-OSS 120B), JavaScript, Docker, GitHub Actions</p>
+    <ul>
+      <li>Rule-based NEWS2, qSOFA, MEOWS and IMCI checks run first, so safety alerts work even when the AI is down.</li>
+      <li>Model output parsed into validated, size-limited objects; an evaluation script runs 20 Kenyan cases after every prompt change.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>DRIP: online store</strong><a class="right" href="https://dripkenya.netlify.app">dripkenya.netlify.app</a></div>
+    <p class="stack">Java 17, Spring Boot 3, Spring Security, JPA, MySQL, JavaScript</p>
+    <ul>
+      <li>173 products, guest checkout with M-Pesa or pay on delivery, order tracking and an admin console.</li>
+      <li>Prices, delivery fees and stock calculated on the server; emailed password resets; sign-in lockout after five failed attempts.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>HotelLux Karen: hotel booking site (fictional hotel)</strong><a class="right" href="https://hotellux-karen.onrender.com">hotellux-karen.onrender.com</a></div>
+    <p class="stack">React 19, TypeScript, Vite, Tailwind CSS 4, Node.js, Express 5, Zod, SQLite</p>
+    <ul>
+      <li>Live availability, bookings with airport transfer, guest self-service and a staff dashboard.</li>
+      <li>Bookings run in a write-locking transaction that checks every night, so a room cannot be double-booked; rebuilt from my own PHP version, fixing its SQL injection and MD5 passwords.</li>
+    </ul>
+  </div>
+
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>Java, Python, TypeScript, JavaScript, SQL, Kotlin, C, C++</dd>
+    <dt>Backend</dt><dd>Spring Boot, Spring Security, JPA/Hibernate, FastAPI, SQLAlchemy, Node.js with Express</dd>
+    <dt>Frontend and mobile</dt><dd>React, Tailwind CSS, TanStack Query, Leaflet, React Native with Expo, Jetpack Compose</dd>
+    <dt>Data</dt><dd>PostgreSQL, MySQL, SQLite, Flyway, Alembic</dd>
+    <dt>Payments and AI</dt><dd>M-Pesa Daraja (STK Push), LLM APIs with validated JSON output, LightGBM</dd>
+    <dt>Testing and delivery</dt><dd>JUnit, pytest, Playwright, Docker, GitHub Actions, Render, Netlify, Vercel</dd>
+  </dl>
+
+  <h2>Education</h2>
+  <div class="item-head"><strong>Computer Science, Chuka University, Kenya</strong></div>
+</body>
+</html>
