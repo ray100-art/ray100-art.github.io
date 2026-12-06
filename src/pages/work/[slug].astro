@@ -1,0 +1,118 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import RepoLinks from '../../components/RepoLinks.astro';
+import { withPage, type Project } from '../../data/projects';
+
+export const getStaticPaths = (() =>
+  withPage.map((project, i) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prev: withPage[i - 1] ?? null,
+      next: withPage[i + 1] ?? null,
+    },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+  prev: Project | null;
+  next: Project | null;
+}
+
+const { project: p, prev, next } = Astro.props;
+
+const statusLabel: Record<Project['status'], string> = {
+  live: 'Live',
+  'in-progress': 'In progress',
+  complete: 'Complete',
+};
+---
+
+<Base
+  title={`${p.name}: ${p.tagline} · Brian Ndung'u`}
+  description={p.summary}
+  path={`/work/${p.slug}/`}
+  image={p.image?.src}
+  current="work"
+>
+  <div class="wrap">
+    <header class="case-head">
+      <a class="back" href="/#work">Back to all work</a>
+      <h1>{p.name}</h1>
+      <p class="tagline">{p.tagline}</p>
+
+      <dl class="facts">
+        <div>
+          <dt>Status</dt>
+          <dd>{statusLabel[p.status]}</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>{p.role ?? 'Sole developer'}</dd>
+        </div>
+        <div>
+          <dt>Built with</dt>
+          <dd>{p.stack.join(', ')}</dd>
+        </div>
+        <div>
+          <dt>Links</dt>
+          <dd>
+            {p.live && <a href={p.live}>Live site</a>}
+            <RepoLinks repos={p.repos} />
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    {
+      p.image && (
+        <a class="shot case-shot" href={p.live} aria-label={`Open ${p.name}`}>
+          <img src={p.image.src} alt={p.image.alt} width="1200" height="750" />
+        </a>
+      )
+    }
+
+    <article class="case-body">
+      <p class="summary">{p.summary}</p>
+      {p.statusNote && <p class="status">{p.statusNote}</p>}
+
+      {
+        p.sections!.map((s) => (
+          <>
+            <h2>{s.heading}</h2>
+            {s.body?.map((para) => <p>{para}</p>)}
+            {s.points && (
+              <ul>
+                {s.points.map((pt) => (
+                  <li>{pt}</li>
+                ))}
+              </ul>
+            )}
+          </>
+        ))
+      }
+
+      {p.disclaimer && <p class="note">{p.disclaimer}</p>}
+    </article>
+
+    <nav class="pager" aria-label="More projects">
+      {
+        prev && (
+          <a href={`/work/${prev.slug}/`}>
+            <span>Previous</span>
+            <strong>{prev.name}</strong>
+          </a>
+        )
+      }
+      {
+        next && (
+          <a class="next" href={`/work/${next.slug}/`}>
+            <span>Next</span>
+            <strong>{next.name}</strong>
+          </a>
+        )
+      }
+    </nav>
+  </div>
+</Base>

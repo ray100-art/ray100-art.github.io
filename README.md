@@ -2,30 +2,44 @@
 
 Personal site, live at **https://ray100-art.github.io/**.
 
-It shows four live projects, each with a screenshot, what it does, how it was built and
-links to the running site and its source:
+## What's on it
 
-- **ParkNairobi**: smart parking with M-Pesa payments and live bay updates
-- **TrainSMART**: a registry for healthcare-worker training and certificate verification
-- **DaktariAssist**: rule-based early-warning scores plus an AI second opinion for clinicians
-- **DRIP**: an online store with M-Pesa and pay-on-delivery checkout
+- **Selected work:** five live projects with screenshots: ParkNairobi, TrainSMART, DaktariAssist,
+  DRIP and HotelLux Karen. Each has its own page at `/work/<name>/` covering the problem, what was
+  built, the decisions behind it, and its known limits.
+- **In progress:** ScoutBridge AI, Orchestrator, CryptoBot and SokoniApp, each with what works today
+  and what doesn't.
+- **All projects:** every repository on my GitHub in one table, with private ones marked.
 
-## Built with
+## How it's built
 
-- One hand-written `index.html` (HTML, CSS and a little JavaScript), no framework or build step
-- Newsreader and Instrument Sans from Google Fonts
-- Screenshots in `img/` as WebP, lazy-loaded
-- Skip link, visible focus states, labelled form fields and a reduced-motion setting
-- Open Graph and Twitter card tags, a 1200×630 preview image (`og-image.png`) and
-  schema.org `Person` data
-- Contact form sent to Formspree with `fetch`; it reports the real result and falls back to email
-- Hosted on GitHub Pages; every push to `main` deploys
+- [Astro](https://astro.build) with TypeScript in strict mode. The output is plain static HTML and CSS,
+  with a few lines of JavaScript for the mobile menu and the contact form.
+- All project content lives in one typed file, `src/data/projects.ts`. The home page and the project
+  pages are generated from it, so adding a project means adding one object.
+- Light and dark themes follow the visitor's system setting.
+- The contact form posts to Formspree with `fetch`, reports the real result, and falls back to email.
+- Every push to `main` runs `astro check` and the build in GitHub Actions, then deploys to GitHub Pages.
+
+```
+src/
+  data/projects.ts        every project, typed
+  layouts/Base.astro      page shell, meta tags, header and footer
+  components/RepoLinks.astro
+  pages/index.astro       home page
+  pages/work/[slug].astro one page per project
+  styles/global.css
+public/                   screenshots, favicon, social preview image
+```
 
 ## Run locally
 
+Requires Node.js 22 or newer.
+
 ```bash
-python -m http.server 8000
-# open http://localhost:8000
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # type-check and build to dist/
 ```
 
 ## Contact

@@ -1,0 +1,521 @@
+// Every project on the site lives here. Pages read this file; nothing is fetched at runtime.
+
+export type Status = 'live' | 'in-progress' | 'complete';
+
+export interface Repo {
+  label: string;
+  href: string;
+  /** Private repositories are listed but not linked, so visitors don't hit a 404. */
+  private?: boolean;
+}
+
+export interface Section {
+  heading: string;
+  /** Plain paragraphs. */
+  body?: string[];
+  /** Bullet points shown after the paragraphs. */
+  points?: string[];
+}
+
+export interface Project {
+  slug: string;
+  name: string;
+  /** One line, shown under the name everywhere. */
+  tagline: string;
+  kind: string;
+  status: Status;
+  /** Short status note for unfinished work, e.g. what is done and what isn't. */
+  statusNote?: string;
+  role?: string;
+  stack: string[];
+  /** Homepage paragraph. */
+  summary: string;
+  highlights?: string[];
+  live?: string;
+  repos: Repo[];
+  image?: { src: string; alt: string };
+  disclaimer?: string;
+  /** Projects with sections get their own page at /work/<slug>/. */
+  sections?: Section[];
+}
+
+const gh = (repo: string) => `https://github.com/ray100-art/${repo}`;
+
+export const projects: Project[] = [
+  {
+    slug: 'parknairobi',
+    name: 'ParkNairobi',
+    tagline: 'Smart parking for Kenyan towns',
+    kind: 'Web app and API',
+    status: 'live',
+    role: 'Sole developer: API, database, web client and deployment',
+    stack: ['Java 21', 'Spring Boot 3', 'MySQL', 'STOMP over WebSocket', 'Leaflet', 'Docker', 'Flyway'],
+    summary:
+      'Drivers find a free bay on a map, hold it for 15 minutes and pay with M-Pesa. Bay status comes from entry and exit sensor events and is pushed to every open map over WebSockets, so nobody has to refresh.',
+    highlights: [
+      'M-Pesa callbacks are idempotent: Safaricom can send the same result twice and the payment still settles once.',
+      'JWT auth with driver and admin roles, checked on the WebSocket channel as well as the REST API.',
+      'Eight Flyway migrations own the schema, and the whole stack runs from Docker Compose.',
+    ],
+    live: 'https://parknairobi.netlify.app',
+    repos: [
+      { label: 'API source', href: gh('Park-Nairobi-Backend') },
+      { label: 'Web source', href: gh('Park-Nairobi-Frontend') },
+    ],
+    image: {
+      src: '/img/parknairobi.webp',
+      alt: 'ParkNairobi sign-in page next to a live parking-lot preview with free, reserved and occupied bays',
+    },
+    sections: [
+      {
+        heading: 'The problem',
+        body: [
+          "In Nairobi's CBD you can spend twenty minutes circling for a space that may not exist, then pay a clerk or an SMS code without knowing which bay you're actually in. I wanted a system where the bay itself reports whether it's free, and where paying for it is tied to that bay.",
+        ],
+      },
+      {
+        heading: 'What I built',
+        points: [
+          'A map of parking lots and bays, coloured by status, that updates live as cars enter and leave.',
+          'Booking: a driver holds a bay for 15 minutes, and an unpaid hold expires on its own.',
+          'M-Pesa STK Push payment, with the phone prompt, the callback and status polling in the web client.',
+          'A sensor endpoint that accepts entry and exit events, so real hardware can drive occupancy.',
+          'An admin console for lots, bays, bookings and payments.',
+        ],
+      },
+      {
+        heading: 'Decisions worth explaining',
+        body: [
+          "Safaricom retries callbacks, and a retry must not mark a booking paid twice or flip a failed payment to paid. Each callback is matched to its checkout request, and only a payment that is still pending can change, so a duplicate does nothing. The amount paid is also checked against the price of the booking before it is accepted.",
+          'WebSocket subscriptions go through the same JWT check as the REST API. Without that, anyone could subscribe to admin topics just by guessing the channel name.',
+        ],
+      },
+      {
+        heading: 'Hosting and limits',
+        body: [
+          'The web client is on Netlify, the API on Render and the database on TiDB Cloud, all on free tiers. The API sleeps when idle, so the first request can take up to a minute.',
+          "The public demo has no Daraja keys yet, so M-Pesa payment is the one step you can't try there.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'trainsmart',
+    name: 'TrainSMART',
+    tagline: 'A registry for healthcare-worker training',
+    kind: 'Web app and API',
+    status: 'live',
+    role: 'Sole developer, built on my own time',
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy 2', 'Alembic', 'React 19', 'TypeScript', 'TanStack Query', 'Zod'],
+    summary:
+      'During my internship at the Ministry of Health I came across an ageing registry for HIV-programme training records. I designed and built a replacement: training sessions, attendance and test scores, a certificate approval pipeline, and a public page where anyone can check a certificate, including pre-2018 serials.',
+    highlights: [
+      'Six roles, from trainer to system admin, with county and site staff limited to their own data.',
+      'Cookie-based JWT with CSRF protection, optional TOTP two-factor sign-in, rate limits and a full audit log.',
+      'Eleven Alembic migrations, 28 pytest tests, and indexes and caching sized for national use.',
+    ],
+    live: 'https://trainsmart-fronted.vercel.app',
+    repos: [
+      { label: 'API source', href: gh('trainsmart-backend') },
+      { label: 'Web source', href: gh('trainsmart-fronted') },
+    ],
+    image: { src: '/img/trainsmart.webp', alt: 'TrainSMART public certificate verification page' },
+    disclaimer:
+      'An independent project and a proposal, not an official Ministry of Health or NASCOP system. The live site is a demo with sample data.',
+    sections: [
+      {
+        heading: 'The problem',
+        body: [
+          "Health workers on HIV programmes attend a lot of training, and each certificate matters for their next posting. The records lived in an old system that was slow, hard to report from, and had no public way to check whether a certificate was real.",
+        ],
+      },
+      {
+        heading: 'What I built',
+        points: [
+          'Training sessions with attendance and pre- and post-test scores, including bulk CSV import of participants.',
+          'An approval pipeline: sessions are approved nationally, and certificates are issued and then signed before they count.',
+          'A public verification page that also checks certificates issued before 2018, imported from the old records.',
+          'Overview statistics and CSV exports of sessions and participants, limited to the data each role may see.',
+        ],
+      },
+      {
+        heading: 'Decisions worth explaining',
+        body: [
+          'Tokens are kept in httpOnly cookies rather than local storage, which means the API has to defend against CSRF. Every state-changing request carries a token from a second cookie that a third-party page cannot read.',
+          'County and site limits are enforced by the API on every request, not by hiding buttons in the interface, so a county officer cannot reach another county by editing a URL.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'daktariassist',
+    name: 'DaktariAssist',
+    tagline: 'A second opinion for clinicians',
+    kind: 'Web app',
+    status: 'live',
+    role: 'Sole developer',
+    stack: ['Java 21', 'Spring Boot 4', 'Groq (GPT-OSS 120B)', 'JavaScript', 'Docker', 'GitHub Actions'],
+    summary:
+      "A clinician enters a patient's symptoms, observations and proposed diagnosis. Fixed, tested rules calculate NEWS2, qSOFA and red-flag alerts first, so the safety checks work even when the AI is down. A language model then reviews the diagnosis, suggests differentials and tests available in Kenya, and answers follow-up questions.",
+    highlights: [
+      "The model's reply is parsed into validated, size-limited objects and never rendered as HTML.",
+      'Separate scoring for pregnancy and postpartum (MEOWS) and IMCI danger signs for children.',
+      'An evaluation script runs 20 Kenyan cases against the live server after every prompt change.',
+    ],
+    live: 'https://daktariassist.onrender.com',
+    repos: [{ label: 'Source', href: gh('DaktariAssist') }],
+    image: {
+      src: '/img/daktariassist.webp',
+      alt: 'DaktariAssist showing a NEWS2 score, safety alerts and an AI second opinion for a sample malaria case',
+    },
+    disclaimer: 'A decision-support prototype, not a medical device. It has not been clinically validated.',
+    sections: [
+      {
+        heading: 'The problem',
+        body: [
+          'A clinical officer at a rural dispensary often has nobody to ask. A second opinion that flags a deteriorating patient or a missed differential could change what happens next, but only if it is reliable when it matters and honest about what it does not know.',
+        ],
+      },
+      {
+        heading: 'What I built',
+        points: [
+          'Rule-based scores: NEWS2, qSOFA, MEOWS in pregnancy and postpartum, IMCI danger signs, and checks on glucose, weight and MUAC.',
+          'An AI review of the proposed diagnosis, with differentials, investigations and red flags, then a follow-up chat on the same case.',
+          'A server-side guard that strips drug doses and formatting the model should not produce, and blocks names and ID numbers from being sent.',
+          'A privacy page, an installable web app, and recent cases kept only in the browser session.',
+        ],
+      },
+      {
+        heading: 'Decisions worth explaining',
+        body: [
+          'The safety scores are deterministic Java with unit tests, and they run before the model is called. If Groq is slow or down, the clinician still gets the alerts.',
+          "The model must answer in JSON that is parsed into typed objects with length limits. Anything that doesn't fit is rejected, and nothing it writes is ever inserted as HTML. Case text is fenced off as data in the prompt to make prompt injection harder.",
+          'Responses are not streamed. Streaming looks faster, but a JSON answer cannot be validated until it is complete, and showing half-validated medical advice is worse than waiting ten seconds.',
+        ],
+      },
+      {
+        heading: 'Hosting and limits',
+        body: [
+          'Runs on Render free with a per-client rate limit of ten requests a minute, so a public demo cannot drain the API key. The server sleeps when idle, so the first request can take up to a minute.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'drip',
+    name: 'DRIP',
+    tagline: 'An online store',
+    kind: 'Web app and API',
+    status: 'live',
+    role: 'Sole developer',
+    stack: ['Java 17', 'Spring Boot 3', 'Spring Security', 'JPA', 'MySQL', 'JavaScript'],
+    summary:
+      'A complete shop with 173 products across nine categories. Customers can check out as guests, pay by M-Pesa or on delivery, and follow their order from a tracking link. Admins manage products, photos, orders and customers.',
+    highlights: [
+      'Prices, delivery fees and stock are calculated on the server, never trusted from the browser.',
+      'Emailed password resets and order updates, and sign-in that pauses after five wrong passwords.',
+      'A sitemap built from the live catalogue, plus product structured data for search results.',
+    ],
+    live: 'https://dripkenya.netlify.app',
+    repos: [
+      { label: 'API source', href: gh('DRIP---ECOMMERCE-BACKEND') },
+      { label: 'Web source', href: gh('DRIP--ECOMMERCE-FRONTED') },
+    ],
+    image: { src: '/img/drip.webp', alt: 'DRIP online store home page with fashion, electronics and shoe categories' },
+    sections: [
+      {
+        heading: 'What I built',
+        points: [
+          'Catalogue with categories, search, wishlist and cart, and product pages with several photos.',
+          'Guest and account checkout, with M-Pesa STK Push or pay on delivery, and delivery options priced on the server.',
+          'Order tracking by link, and emails when an order changes status.',
+          'An admin area for products, photo uploads, stock, orders and customers.',
+        ],
+      },
+      {
+        heading: 'Decisions worth explaining',
+        body: [
+          'The browser sends only product IDs and quantities. The server looks up prices, works out the delivery fee and reserves stock inside one transaction, so a tampered request cannot change what someone pays or oversell an item.',
+          'Product photos are real photographs with their licences recorded in the repository, rather than placeholder images.',
+        ],
+      },
+      {
+        heading: 'Hosting and limits',
+        body: [
+          'The storefront is on Netlify and the API on Render free, which sleeps when idle. The storefront retries while the API wakes up and tells the customer what is happening.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'hotellux',
+    name: 'HotelLux Karen',
+    tagline: 'Booking site for a garden hotel in Nairobi',
+    kind: 'Web app and API',
+    status: 'live',
+    role: 'Sole developer',
+    stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS 4', 'Node.js', 'Express 5', 'Zod', 'SQLite'],
+    summary:
+      'A hotel website where guests check live availability, book rooms with an airport transfer, and find or cancel their booking later. Staff get a dashboard for arrivals, occupancy, bookings, rates and messages. I first wrote it in plain HTML and PHP, then rebuilt it properly.',
+    highlights: [
+      'Bookings run in a write-locking transaction that checks every night of the stay, so a room cannot be double-booked.',
+      'Offers apply automatically: 15% off four or more nights, or 10% off when booked 30 days ahead, whichever is better.',
+      'The rebuild fixed the SQL injection, MD5 passwords and unprotected admin pages in my original PHP version.',
+    ],
+    live: 'https://hotellux-karen.onrender.com',
+    repos: [{ label: 'Source', href: gh('hotelwebsite'), private: true }],
+    image: {
+      src: '/img/hotellux.webp',
+      alt: 'HotelLux Karen home page with a pool at dusk and an availability search bar',
+    },
+    disclaimer: 'HotelLux Karen is a fictional hotel. The site works end to end, but it is a demo.',
+    sections: [
+      {
+        heading: 'Where it started',
+        body: [
+          'My first version was a single HTML page with a few PHP scripts. Looking back at it, the login query was open to SQL injection, passwords were stored as MD5, the admin page had no login check, and nothing stopped two guests booking the same room on the same night. I rebuilt it to fix all of that.',
+        ],
+      },
+      {
+        heading: 'What guests can do',
+        points: [
+          'Search availability by dates, adults, children and rooms, with prices in shillings or approximate dollars.',
+          'Book with no payment upfront and get a reference such as HLX-7KQ2MD.',
+          'Add a private transfer from JKIA, the arrival time and an occasion being celebrated.',
+          'Find or cancel the booking with the reference and email, free until the day before arrival.',
+          'Send event and wedding enquiries, and read about dining, the spa and the area.',
+        ],
+      },
+      {
+        heading: 'What staff can do',
+        points: [
+          'See occupancy tonight, arrivals, departures, in-house guests and revenue for the month.',
+          'Search and filter bookings, then confirm, check in, check out, cancel or restore them.',
+          'Change nightly rates, how many rooms of each type are sold online, or hide a room type.',
+          'Read and answer contact and event messages.',
+        ],
+      },
+      {
+        heading: 'Security',
+        body: [
+          'Passwords are hashed with bcrypt, the session is a JWT in an httpOnly cookie, every query is parameterised, input is validated with Zod, and Helmet sets a strict Content-Security-Policy. The API has tests for availability, overbooking, offers, transfers, cancellation and admin access.',
+        ],
+      },
+      {
+        heading: 'Hosting and limits',
+        body: [
+          "It runs as one Node service on Render free. The database is SQLite on the server's temporary disk, so demo bookings are cleared when the free instance restarts. There is no staff account on the public demo.",
+        ],
+      },
+    ],
+  },
+
+  // In progress
+  {
+    slug: 'scoutbridge',
+    name: 'ScoutBridge AI',
+    tagline: 'Football scouting built on match evidence',
+    kind: 'Web platform',
+    status: 'in-progress',
+    statusNote:
+      'Accounts, the API and all four dashboards are built. The footage-analysis models, which come from the AI lead on the team, are not, so player analysis shows empty states rather than invented numbers.',
+    role: 'API, database and dashboards',
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Playwright'],
+    summary:
+      'A scouting platform for players at every level, from Europe to the Kenya Premier League and college football. Every rating keeps the position, phase of play, pressure, sample size and confidence it came from, and links back to the clips that prove it.',
+    repos: [{ label: 'Source', href: gh('ScoutBridgeAI'), private: true }],
+    sections: [
+      {
+        heading: 'The idea',
+        body: [
+          'A player in Kisumu can be as good as one in a European academy and never be seen. Scouts rely on highlight reels that show only the good moments. ScoutBridge is meant to turn full match footage into ratings a scout can check: every number says how many actions it is based on and links to the clips behind it.',
+        ],
+      },
+      {
+        heading: 'What exists today',
+        points: [
+          'Invitation-only accounts for players, clubs, scouts and admins, each with their own dashboard.',
+          'Player profiles with a pitch drawn to scale, a radar, match-by-match graphs and a proof reel.',
+          'Scout reports that lock on submission and are kept in a permanent log, and can be shared with a club.',
+          'An admin console for leagues, seasons, fixtures, squads and transfers.',
+          "Under-18s are hidden from scouts and other clubs until a parent's or guardian's consent is recorded.",
+          'Browser tests that scan every screen against WCAG 2.1 AA.',
+        ],
+      },
+      {
+        heading: "What isn't built yet",
+        body: [
+          'The models that read footage, the API that receives their results, and video upload, which needs a storage provider first. Until real data arrives, the analysis screens stay empty on purpose.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'orchestrator',
+    name: 'Orchestrator',
+    tagline: 'An Android app for chatting with AI models using your own keys',
+    kind: 'Android app and API',
+    status: 'in-progress',
+    statusNote:
+      'Google sign-in, encrypted key storage, model lists and streaming chat work end to end. Agents and automations are still designed screens backed by sample data.',
+    role: 'Sole developer',
+    stack: ['Kotlin', 'Jetpack Compose', 'Python', 'FastAPI', 'PostgreSQL', 'Alembic'],
+    summary:
+      'You add API keys for the AI providers you use, and the app lets you chat with any of their models in one place, with agents and automations planned next. Keys are encrypted on the server, and the app keeps its session token in the Android Keystore.',
+    repos: [{ label: 'Source', href: gh('Orchestrator'), private: true }],
+    sections: [
+      {
+        heading: 'What works',
+        points: [
+          'Google sign-in on Android, with the session token kept in the Android Keystore.',
+          'Saving provider API keys, which are checked against the provider and then encrypted with a master key the database never sees.',
+          "A list of the models each saved key can use, and chat with replies streamed as they're written.",
+          'Rate limits on chat, and tests for the account flow on both the app and the API.',
+        ],
+      },
+      {
+        heading: 'Next',
+        body: [
+          'Agents and scheduled automations. I studied n8n, LangGraph and CrewAI to decide how much of that to build myself before writing any of it.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'cryptobot',
+    name: 'CryptoBot',
+    tagline: 'A trading research system that is honest about its results',
+    kind: 'Research system',
+    status: 'in-progress',
+    statusNote:
+      'The data pipeline, backtester, validation framework and risk limits are built. No model has yet beaten buy and hold on unseen data, so it does not trade real money.',
+    role: 'Sole developer',
+    stack: ['Python', 'pandas', 'LightGBM', 'Binance API'],
+    summary:
+      'A research system for crypto trading: price, positioning, on-chain, news-attention and macro data, a backtester with realistic costs, and walk-forward testing that rejects models which only look good by luck. Seven models so far; the best beat holding Bitcoin in development and then failed the holdout.',
+    repos: [{ label: 'Source', href: gh('CryptoBot'), private: true }],
+    sections: [
+      {
+        heading: 'Why it is on this page',
+        body: [
+          'Most trading-bot projects show a backtest that went up. This one is here for the opposite reason: the testing is strict enough that every model so far has failed it, and I think the way it fails them is the interesting part.',
+        ],
+      },
+      {
+        heading: 'What is built',
+        points: [
+          'Data for every coin Binance has listed against USDT since 2017, including about 200 that stopped trading, so results are not skewed towards survivors.',
+          'Funding rates, open interest, Bitcoin on-chain activity, the Fear & Greed index, stablecoin supply, news attention from GDELT, and stocks, the dollar, oil and rates.',
+          'Every source is only used from the moment it was public. A check samples cut points to catch strategies that use future data.',
+          'A backtester that fills at the next candle and charges fees and slippage on every trade.',
+          'Hard limits on position size, daily loss and drawdown, enforced outside any model.',
+        ],
+      },
+      {
+        heading: 'Results so far',
+        body: [
+          'Seven LightGBM models were tested walk-forward on Bitcoin from 2020 to 2024 against simply holding it. The early ones predicted slightly better than chance, but the edge was smaller than the cost of trading on it. The seventh, which forecasts volatility and holds less in wild weeks, beat holding on both return and Sharpe ratio, but with a p-value of 0.15 after seven attempts it could easily be luck.',
+          'It then got its one try on data no model had seen, from November 2024 to December 2026. It behaved almost exactly like holding, slightly worse after costs, and did not pass. The next step is to understand why rather than tune it until it does.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'sokoni',
+    name: 'SokoniApp',
+    tagline: 'A React Native app, just started',
+    kind: 'Mobile app',
+    status: 'in-progress',
+    statusNote: 'Sign-up, sign-in and password-reset screens with validation. Nothing past that yet.',
+    stack: ['React Native', 'Expo', 'TypeScript'],
+    summary: 'My first React Native project, using Expo Router. So far it has the account screens and nothing behind them.',
+    repos: [{ label: 'Source', href: gh('SokoniApp') }],
+  },
+
+  // Smaller and earlier work
+  {
+    slug: 'devapex',
+    name: 'DevApex Technologies',
+    tagline: 'Company website',
+    kind: 'Website',
+    status: 'complete',
+    stack: ['Next.js 16', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL'],
+    summary:
+      'Website for a Kenyan software company, scoring 100 in Lighthouse for accessibility, SEO and best practices. An admin area with a leads CRM is planned.',
+    repos: [{ label: 'Source', href: gh('DevApex-Technologies') }],
+  },
+  {
+    slug: 'school-records',
+    name: 'School Record Management',
+    tagline: 'Desktop app for running a school',
+    kind: 'Desktop app',
+    status: 'complete',
+    stack: ['Java 21', 'JavaFX 21', 'PostgreSQL', 'Maven', 'JUnit 5'],
+    summary:
+      'Students, staff, attendance, marks, report cards and fees, with admin and teacher logins. Version 2 moved fees to invoices and payments, with a database upgrade that runs in one transaction.',
+    repos: [{ label: 'Source', href: gh('SchoolRecordManagementSystem'), private: true }],
+  },
+  {
+    slug: 'expert-system',
+    name: 'Expert Diagnostic System',
+    tagline: 'Rule-based troubleshooting',
+    kind: 'Expert system',
+    status: 'complete',
+    stack: ['Prolog'],
+    summary: 'Diagnoses eleven common computer faults from yes/no questions and explains the chain of rules behind its answer.',
+    repos: [{ label: 'Source', href: gh('ExpertDiagnosticSystem') }],
+  },
+  {
+    slug: 'tournament-sort',
+    name: 'Tournament Sort',
+    tagline: 'Knockout-bracket sorting',
+    kind: 'Algorithm',
+    status: 'complete',
+    stack: ['C++'],
+    summary: 'O(n log n) sorting with a winner tree stored in a flat array; only the champion’s path is replayed after each round.',
+    repos: [{ label: 'Source', href: gh('TournamentSortAlgorithm') }],
+  },
+  {
+    slug: 'selection-sort',
+    name: 'Selection Sort',
+    tagline: 'Strict ANSI C',
+    kind: 'Algorithm',
+    status: 'complete',
+    stack: ['C'],
+    summary: 'In-place selection sort on a heap-allocated array of up to ten million integers, with validated input.',
+    repos: [{ label: 'Source', href: gh('SelectionSortAlgorithm') }],
+  },
+  {
+    slug: 'first-site',
+    name: 'Interactive Website',
+    tagline: 'My first front-end project',
+    kind: 'Website',
+    status: 'complete',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    summary: 'Navigation, a dark-mode toggle and a validated contact form, written without a framework.',
+    repos: [{ label: 'Source', href: gh('GitHubProjects'), private: true }],
+  },
+  {
+    slug: 'portfolio',
+    name: 'This site',
+    tagline: 'Portfolio',
+    kind: 'Website',
+    status: 'live',
+    stack: ['Astro', 'TypeScript', 'CSS'],
+    summary: 'Static pages generated from one typed data file, deployed to GitHub Pages by a GitHub Actions workflow.',
+    live: 'https://ray100-art.github.io',
+    repos: [{ label: 'Source', href: gh('ray100-art.github.io') }],
+  },
+];
+
+export const featured = projects.filter((p) => p.status === 'live' && p.image);
+export const inProgress = projects.filter((p) => p.status === 'in-progress');
+export const withPage = projects.filter((p) => p.sections && p.sections.length > 0);
+
+export const contact = {
+  email: 'ndungub058@gmail.com',
+  phone: '+254 113 544 825',
+  whatsapp: 'https://wa.me/254113544825',
+  linkedin: 'https://www.linkedin.com/in/brian-ndung-u-7a0a31345/',
+  github: 'https://github.com/ray100-art',
+} as const;

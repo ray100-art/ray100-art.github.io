@@ -1,0 +1,273 @@
+---
+import Base from '../layouts/Base.astro';
+import RepoLinks from '../components/RepoLinks.astro';
+import { projects, featured, inProgress, contact } from '../data/projects';
+
+const description =
+  "Brian Ndung'u is a software engineer in Kenya who builds web applications, APIs and M-Pesa payment flows in Java, Python and TypeScript.";
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: "Brian Ndung'u",
+  jobTitle: 'Software Engineer',
+  url: 'https://ray100-art.github.io/',
+  email: `mailto:${contact.email}`,
+  address: { '@type': 'PostalAddress', addressCountry: 'KE' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Chuka University' },
+  knowsAbout: ['Java', 'Spring Boot', 'Python', 'FastAPI', 'TypeScript', 'React', 'PostgreSQL', 'M-Pesa Daraja API'],
+  sameAs: [contact.github, contact.linkedin],
+};
+
+const pageFor = (slug: string) => `/work/${slug}/`;
+const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
+---
+
+<Base title="Brian Ndung'u · Software Engineer" description={description} path="/">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
+
+  <div class="intro">
+    <div class="wrap">
+      <h1>Brian Ndung'u</h1>
+      <p class="role">Software engineer, Kenya</p>
+      <p class="lede">
+        I build web applications from the database up: the data model, the API, the payment flow and the screens
+        people use. Most of my work is in Java with Spring Boot, Python with FastAPI, and TypeScript with React.
+      </p>
+      <p class="lede">Five of the projects below are live, so you can open them and try them.</p>
+      <div class="inline-links">
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <a href={contact.github}>GitHub</a>
+        <a href={contact.linkedin}>LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <p>
+          These run on free hosting. If one is slow to open, its server is waking up, which can take up to a minute.
+        </p>
+      </div>
+
+      {
+        featured.map((p, i) => (
+          <article class="feature" id={p.slug}>
+            <a class="shot" href={p.live} aria-label={`Open ${p.name}`}>
+              <img
+                src={p.image!.src}
+                alt={p.image!.alt}
+                width="1200"
+                height="750"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </a>
+            <div>
+              <h3>
+                <a href={pageFor(p.slug)}>{p.name}</a>
+              </h3>
+              <p class="tagline">{p.tagline}</p>
+              <p>{p.summary}</p>
+              {p.highlights && (
+                <ul>
+                  {p.highlights.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+              )}
+              <p class="stack">{p.stack.join(' · ')}</p>
+              <div class="actions">
+                <a href={p.live}>Live site</a>
+                <a href={pageFor(p.slug)}>How it works</a>
+                <RepoLinks repos={p.repos} />
+              </div>
+              {p.disclaimer && <p class="note">{p.disclaimer}</p>}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" id="in-progress" aria-labelledby="progress-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="progress-title">In progress</h2>
+        <p>Not finished, so there's nothing to click through yet. Each one says what works today and what doesn't.</p>
+      </div>
+      <ul class="progress-list">
+        {
+          inProgress.map((p) => (
+            <li>
+              <div>
+                <h3>{hasPage(p) ? <a href={pageFor(p.slug)}>{p.name}</a> : p.name}</h3>
+                <p class="tagline">{p.tagline}</p>
+              </div>
+              <div>
+                <p>{p.summary}</p>
+                {p.statusNote && <span class="status">{p.statusNote}</span>}
+                <p class="stack">{p.stack.join(' · ')}</p>
+                <div class="actions">
+                  {hasPage(p) && <a href={pageFor(p.slug)}>Read more</a>}
+                  <RepoLinks repos={p.repos} />
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="all-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="all-title">All projects</h2>
+        <p>
+          Everything on my GitHub, including smaller and earlier work. Private repositories are marked; I can share them
+          on request.
+        </p>
+      </div>
+      <table class="index">
+        <thead>
+          <tr>
+            <th scope="col">Project</th>
+            <th scope="col">What it is</th>
+            <th scope="col">Built with</th>
+            <th scope="col">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            projects.map((p) => (
+              <tr>
+                <td>
+                  {p.name}
+                  <span>{p.kind}</span>
+                </td>
+                <td>{hasPage(p) ? p.tagline : p.summary}</td>
+                <td>{p.stack.slice(0, 4).join(', ')}</td>
+                <td>
+                  {p.live && p.slug !== 'portfolio' && <a href={p.live}>Live</a>}
+                  {hasPage(p) && <a href={pageFor(p.slug)}>Details</a>}
+                  <RepoLinks repos={p.repos} />
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div>
+        <div class="section-head"><h2 id="about-title">About</h2></div>
+        <p>
+          I studied Computer Science at Chuka University. I started with C, algorithms and Prolog, and now spend most
+          of my time on complete systems: the data model, the API, the payment flow and the screens on top.
+        </p>
+        <p>
+          Most of what I build starts from a problem I've seen up close: drivers circling Nairobi for parking, clinics
+          with nobody to check a diagnosis, training records I worked with during my internship at the Ministry of
+          Health. Building for Kenya means M-Pesa, phones on patchy networks, and servers that have to cope when a
+          payment callback arrives twice.
+        </p>
+        <p>
+          I write tests, keep secrets out of the code, and say plainly in a README what doesn't work yet. When a result
+          is bad, as with every trading model I've tested so far, I would rather show it than hide it.
+        </p>
+      </div>
+      <dl class="skills" aria-label="Skills">
+        <div><dt>Languages</dt><dd>Java, Python, TypeScript, JavaScript, SQL, Kotlin, C, C++</dd></div>
+        <div>
+          <dt>Backend</dt><dd>Spring Boot, Spring Security, JPA/Hibernate, FastAPI, SQLAlchemy, Node.js with Express</dd>
+        </div>
+        <div>
+          <dt>Frontend and mobile</dt>
+          <dd>React, Next.js, Tailwind CSS, TanStack Query, Leaflet, React Native with Expo, Jetpack Compose</dd>
+        </div>
+        <div><dt>Data</dt><dd>PostgreSQL, MySQL, SQLite, Flyway, Alembic, Prisma</dd></div>
+        <div><dt>Payments and AI</dt><dd>M-Pesa Daraja (STK Push), LLM APIs with validated JSON output, LightGBM</dd></div>
+        <div>
+          <dt>Testing and delivery</dt>
+          <dd>JUnit, pytest, Playwright, Docker, GitHub Actions, Render, Netlify, Vercel</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact">
+      <div>
+        <div class="section-head"><h2 id="contact-title">Contact</h2></div>
+        <p class="lead">
+          I'm looking for backend or full-stack roles, remote or in Kenya, and I take on freelance projects. Email is the
+          quickest way to reach me.
+        </p>
+        <ul class="channels">
+          <li><span>Email</span><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          <li><span>Phone / WhatsApp</span><a href={contact.whatsapp}>{contact.phone}</a></li>
+          <li><span>LinkedIn</span><a href={contact.linkedin}>brian-ndung-u</a></li>
+          <li><span>GitHub</span><a href={contact.github}>ray100-art</a></li>
+        </ul>
+      </div>
+      <form id="contact-form" action="https://formspree.io/f/mojkkyqn" method="POST">
+        <div class="field">
+          <label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea>
+        </div>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="send" type="submit">Send message</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { contact } from '../data/projects';
+
+  // Send with fetch so the visitor stays on the page, report what actually happened,
+  // and fall back to email if Formspree can't be reached.
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const status = document.querySelector<HTMLParagraphElement>('#form-status');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!status) return;
+    const submit = form.querySelector<HTMLButtonElement>('button[type=submit]');
+    if (submit) submit.disabled = true;
+    status.className = 'form-status';
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      form.reset();
+      status.className = 'form-status ok';
+      status.textContent = "Thanks, your message was sent. I'll reply by email.";
+    } catch {
+      status.className = 'form-status err';
+      status.textContent = 'The message could not be sent. Please email ';
+      const link = document.createElement('a');
+      link.href = `mailto:${contact.email}`;
+      link.textContent = contact.email;
+      status.append(link, ' instead.');
+    } finally {
+      if (submit) submit.disabled = false;
+    }
+  });
+</script>

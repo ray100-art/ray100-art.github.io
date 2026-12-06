@@ -1,0 +1,23 @@
+---
+import type { Repo } from '../data/projects';
+
+interface Props {
+  repos: Repo[];
+}
+
+const { repos } = Astro.props;
+// With two private repos the labels would read "Private repository" twice, so name the part instead.
+const privateCount = repos.filter((r) => r.private).length;
+---
+
+{
+  repos.map((r) =>
+    r.private ? (
+      <span class="private" title="This repository is private. Source available on request.">
+        {privateCount > 1 ? `${r.label} (private)` : 'Private repository'}
+      </span>
+    ) : (
+      <a href={r.href}>{r.label}</a>
+    ),
+  )
+}

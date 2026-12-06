@@ -1,0 +1,98 @@
+---
+import '../styles/global.css';
+import { contact } from '../data/projects';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path of the page, e.g. "/" or "/work/drip/". */
+  path: string;
+  image?: string;
+  current?: 'home' | 'work';
+}
+
+const { title, description, path, image = '/og-image.png', current = 'home' } = Astro.props;
+const site = Astro.site ?? new URL('https://ray100-art.github.io');
+const canonical = new URL(path, site).href;
+const ogImage = new URL(image, site).href;
+const home = current === 'home' ? '' : '/';
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Brian Ndung'u" />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="/">Brian Ndung'u</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href={`${home}#work`}>Work</a>
+          <a href={`${home}#projects`}>All projects</a>
+          <a href={`${home}#about`}>About</a>
+          <a href={`${home}#contact`}>Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>© {year} Brian Ndung'u</span>
+        <span class="foot-links">
+          <a href={`mailto:${contact.email}`}>Email</a>
+          <a href={contact.github}>GitHub</a>
+          <a href={contact.linkedin}>LinkedIn</a>
+          <a href="https://github.com/ray100-art/ray100-art.github.io">Site source</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+      const nav = document.getElementById('site-nav');
+      if (btn && nav) {
+        const setOpen = (open: boolean) => {
+          nav.classList.toggle('open', open);
+          btn.setAttribute('aria-expanded', String(open));
+          btn.textContent = open ? 'Close' : 'Menu';
+        };
+        btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+        nav.addEventListener('click', (e) => {
+          if (e.target instanceof HTMLAnchorElement) setOpen(false);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && nav.classList.contains('open')) {
+            setOpen(false);
+            btn.focus();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
