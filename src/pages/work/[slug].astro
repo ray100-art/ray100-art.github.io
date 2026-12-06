@@ -60,6 +60,7 @@ const statusLabel: Record<Project['status'], string> = {
           <dt>Links</dt>
           <dd>
             {p.live && <a href={p.live}>Live site</a>}
+            {p.download && <a href={p.download.href}>{p.download.label}</a>}
             <RepoLinks repos={p.repos} />
           </dd>
         </div>

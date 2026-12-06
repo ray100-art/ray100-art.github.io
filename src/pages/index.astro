@@ -144,6 +144,7 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
               </ul>
               <div class="actions">
                 <a class="btn btn-primary btn-sm" href={p.live}>Open live site</a>
+                {p.download && <a class="btn btn-sm" href={p.download.href}>{p.download.label} <span class="btn-meta">APK</span></a>}
                 <a href={pageFor(p.slug)}>How it works</a>
               </div>
               <p class="code-links">

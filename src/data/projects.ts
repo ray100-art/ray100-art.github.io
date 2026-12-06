@@ -36,6 +36,8 @@ export interface Project {
   category?: string;
   highlights?: string[];
   live?: string;
+  /** Direct download, e.g. an Android APK. */
+  download?: { label: string; href: string };
   repos: Repo[];
   image?: { src: string; alt: string };
   disclaimer?: string;
@@ -440,15 +442,51 @@ export const projects: Project[] = [
   },
   {
     slug: 'sokoni',
-    name: 'SokoniApp',
+    name: 'Sokoni',
     category: 'Mobile · Marketplace',
-    tagline: 'A cross-platform marketplace app',
-    kind: 'Mobile app',
-    status: 'in-progress',
-    statusNote: 'Secure sign-up, sign-in and password recovery with validated forms are built, on file-based routing ready for the marketplace screens.',
-    stack: ['React Native', 'Expo', 'TypeScript'],
-    summary: 'A mobile marketplace app for Android and iOS from a single TypeScript codebase, built with React Native, Expo and Expo Router.',
+    blurb: 'An Android and web shop with 266 products, flash deals, cart, checkout, order tracking, returns and reviews, plus an admin console for stock, orders and sales.',
+    tagline: 'A shopping app for Android and the web',
+    kind: 'Mobile and web app',
+    status: 'live',
+    role: 'Sole developer',
+    stack: ['React Native', 'Expo Router', 'TypeScript', 'Supabase', 'PostgreSQL', 'Edge Functions', 'SQLite'],
+    summary:
+      'A Kenyan shopping app built once in TypeScript and shipped to Android and the web. Shoppers browse 266 products across 14 categories, catch flash deals, search, save a wishlist, check out to saved addresses, follow each order, request returns and leave reviews. Store staff run stock, orders, returns, payments and sales reports from an admin console in the same app.',
+    highlights: [
+      'Orders are placed by a database function that checks stock, prices and limits in one transaction, so the app cannot be tricked into a wrong total or an oversold item.',
+      'Row-level security on every table: shoppers only ever see their own orders, addresses and reviews, and admin actions are checked inside the database.',
+      'Every stock change is logged as a movement, and cancelled or returned orders put stock back automatically.',
+    ],
+    live: 'https://sokonikenya.netlify.app',
+    download: { label: 'Download for Android', href: 'https://github.com/ray100-art/SokoniApp/releases/latest/download/Sokoni.apk' },
     repos: [{ label: 'Source', href: gh('SokoniApp') }],
+    image: { src: '/img/sokoni.webp', alt: 'Sokoni shop home page with categories, flash deals and product cards' },
+    sections: [
+      {
+        heading: 'What I built',
+        points: [
+          'Catalogue with categories, search, flash deals, product options and paged reviews.',
+          'Cart that survives restarts, checkout to saved addresses, and order history with a status timeline and update alerts.',
+          'Returns with tracked status, a wishlist that remembers the price you saved at, and account settings with light and dark themes.',
+          'Admin console: dashboard, product editor with photo upload, stock adjustments and restocks, order fulfilment, returns, payment settings and sales reports.',
+          'M-Pesa STK Push through a Supabase Edge Function that talks to Safaricom Daraja and confirms payments by callback.',
+        ],
+      },
+      {
+        heading: 'Decisions worth explaining',
+        body: [
+          'The business rules live in PostgreSQL functions behind row-level security rather than in the app. The phone, the browser and the admin console all go through the same checks, and a modified client gains nothing.',
+          'An expiry job cancels orders left unpaid past a set number of hours and releases their stock, so abandoned checkouts do not lock items away from other shoppers.',
+          'One Expo Router codebase serves Android and the web, with a web-specific top bar and storage layer where the platforms differ.',
+        ],
+      },
+      {
+        heading: 'Hosting',
+        body: [
+          'The web version is on Netlify, the database, sign-in and Edge Functions on Supabase, and the signed Android APK is published as a GitHub release, all on free plans.',
+        ],
+      },
+    ],
   },
 
   // More projects
