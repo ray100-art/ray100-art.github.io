@@ -9,7 +9,7 @@
 <title>Brian Ndung'u · CV</title>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-  @page { size: A4; margin: 12mm 15mm 10mm; }
+  @page { size: A4; margin: 11mm 15mm 9mm; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: 'Public Sans', 'Segoe UI', sans-serif; font-size: 9.5pt; line-height: 1.4; color: #1b1b1f; }
   a { color: inherit; text-decoration: none; }
@@ -20,21 +20,24 @@
   .contact { font-size: 8.8pt; color: #3c3c42; margin: 0; }
   .contact span + span::before { content: '|'; margin: 0 7px; color: #a0a0a8; }
 
-  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.09em; color: #0a4d9c; margin: 11px 0 5px; padding-bottom: 3px; border-bottom: 1px solid #c9c9cf; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.09em; color: #0a4d9c; margin: 9px 0 4px; padding-bottom: 3px; border-bottom: 1px solid #c9c9cf; }
   p { margin: 0 0 5px; }
 
   .skills { display: grid; grid-template-columns: 150px 1fr; gap: 3px 12px; margin: 0; }
   .skills dt { font-weight: 600; }
   .skills dd { margin: 0; color: #2c2c32; }
 
-  .job { margin-bottom: 7px; break-inside: avoid; }
+  .job { margin-bottom: 4px; }
+  .job-head, .org, .tech { break-after: avoid; }
+  li, .job-head { break-inside: avoid; }
+  h2 { break-after: avoid; }
   .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .job-head strong { font-size: 10pt; }
   .when { font-size: 8.8pt; color: #55555d; white-space: nowrap; font-weight: 500; }
   .org { font-style: italic; color: #3c3c42; margin: 0 0 2px; }
   .tech { font-size: 8.6pt; color: #55555d; margin: 0 0 2px; }
   ul { margin: 2px 0 0; padding-left: 15px; }
-  li { margin-bottom: 1.5px; }
+  li { margin-bottom: 1px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
 </style>
 </head>
@@ -70,9 +73,9 @@
     <dt>Engineering</dt><dd>Systems design, software architecture, software infrastructure, full-stack development, technical support</dd>
     <dt>AI and machine learning</dt><dd>LLM integration (Claude, GPT-OSS, Llama), prompt engineering, structured and validated model output, AI agents and tool use, LightGBM, pandas, feature engineering, backtesting and walk-forward validation, model evaluation, rule-based expert systems</dd>
     <dt>Automation</dt><dd>AI chatbots on the WhatsApp Cloud API, webhook-driven workflows, data pipelines and scheduled jobs, CI/CD with GitHub Actions, browser test automation with Playwright</dd>
-    <dt>Mobile development</dt><dd>Android (Kotlin, Jetpack Compose, Java), React Native with Expo, secure on-device storage (Android Keystore)</dd>
+    <dt>Mobile development</dt><dd>Android (Kotlin, Jetpack Compose, Java), React Native with Expo and Expo Router, signed APK releases with EAS Build, secure on-device storage (Android Keystore)</dd>
     <dt>Web development</dt><dd>React, Next.js, Astro, Tailwind CSS, Spring Boot, FastAPI, Flask, Node.js with Express, WebSockets</dd>
-    <dt>Databases</dt><dd>PostgreSQL, MySQL, SQLite, TiDB, schema design, migrations (Flyway, Alembic, Prisma)</dd>
+    <dt>Databases</dt><dd>PostgreSQL, MySQL, SQLite, TiDB, Supabase, schema design, row-level security, migrations (Flyway, Alembic, Prisma)</dd>
     <dt>Cloud and DevOps</dt><dd>Docker, GitHub Actions, Render, Netlify, Vercel, GitHub Pages, Linux, Nginx</dd>
     <dt>Security</dt><dd>JWT and role-based access, TOTP two-factor sign-in, CSRF protection, rate limiting, encryption of stored secrets, audit logging</dd>
     <dt>Integrations</dt><dd>M-Pesa Daraja (STK Push), WhatsApp Cloud API, Google Sign-In, Binance market data, transactional email</dd>
@@ -116,6 +119,14 @@
     <ul>
       <li>Clinicians enter symptoms and vitals; NEWS2, qSOFA, MEOWS and IMCI safety rules run first, then a language model reviews the diagnosis and suggests differentials.</li>
       <li>Model output is parsed into validated, size-limited objects, and an evaluation suite of 20 Kenyan cases runs after every prompt change.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-head"><strong>Sokoni · shopping app for Android and the web</strong><span class="when">sokonikenya.netlify.app · Android APK</span></div>
+    <p class="tech">React Native, Expo Router, TypeScript, Supabase (PostgreSQL, PL/pgSQL, row-level security), EAS Build</p>
+    <ul>
+      <li>One TypeScript codebase shipped as a signed Android app and a website: 266 products, cart, checkout, order tracking, returns, reviews and an admin console for stock, orders and sales.</li>
+      <li>Orders run through a PostgreSQL function that checks stock and prices in one transaction behind row-level security, with logged stock movements and automatic restocking.</li>
     </ul>
   </div>
   <div class="job">
