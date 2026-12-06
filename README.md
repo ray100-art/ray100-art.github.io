@@ -1,22 +1,25 @@
 # Brian Ndung'u · Portfolio
 
-Personal portfolio, live at **https://ray100-art.github.io/**.
+Personal site, live at **https://ray100-art.github.io/**.
 
-It presents my work as engineering case studies (problem, design, trade-offs, result) for
-ParkNairobi, DaktariAssist, DRIP Commerce and the School Record Management System, plus
-my skills and how to reach me.
+It shows four live projects, each with a screenshot, what it does, how it was built and
+links to the running site and its source:
+
+- **ParkNairobi**: smart parking with M-Pesa payments and live bay updates
+- **TrainSMART**: a registry for healthcare-worker training and certificate verification
+- **DaktariAssist**: rule-based early-warning scores plus an AI second opinion for clinicians
+- **DRIP**: an online store with M-Pesa and pay-on-delivery checkout
 
 ## Built with
 
-- One hand-written `index.html`: semantic HTML5, modern CSS (grid, custom properties) and
-  vanilla JavaScript, with no framework and no build step
-- Instrument Sans and JetBrains Mono from Google Fonts
-- Accessibility: skip link, visible focus states, labelled form fields, `prefers-reduced-motion` support
-- SEO and sharing: meta description, Open Graph and Twitter card tags, a 1200×630 preview
-  image (`og-image.png`), and schema.org `Person` data
-- Contact form posted to Formspree with `fetch`, reporting the real result (sent, or failed
-  with a fallback email link)
-- Hosted on **GitHub Pages**; every push to `main` deploys
+- One hand-written `index.html` (HTML, CSS and a little JavaScript), no framework or build step
+- Newsreader and Instrument Sans from Google Fonts
+- Screenshots in `img/` as WebP, lazy-loaded
+- Skip link, visible focus states, labelled form fields and a reduced-motion setting
+- Open Graph and Twitter card tags, a 1200×630 preview image (`og-image.png`) and
+  schema.org `Person` data
+- Contact form sent to Formspree with `fetch`; it reports the real result and falls back to email
+- Hosted on GitHub Pages; every push to `main` deploys
 
 ## Run locally
 

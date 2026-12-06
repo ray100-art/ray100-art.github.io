@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Brian Ndung'u · Software Engineer</title>
-<meta name="description" content="Brian Ndung'u is a software engineer in Kenya building backend systems, APIs, and AI & machine learning products in Java, Spring Boot, Python and FastAPI.">
+<meta name="description" content="Brian Ndung'u is a software engineer in Kenya. He builds web applications and the APIs, databases and M-Pesa payment flows behind them, in Java, Python and TypeScript.">
 <meta name="author" content="Brian Ndung'u">
-<meta name="theme-color" content="#17493a">
+<meta name="theme-color" content="#faf9f6">
 <link rel="canonical" href="https://ray100-art.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ray100-art.github.io/">
 <meta property="og:title" content="Brian Ndung'u · Software Engineer">
-<meta property="og:description" content="Backend systems, APIs, and AI & machine learning. Case studies: ParkNairobi, DaktariAssist, DRIP Commerce and more.">
+<meta property="og:description" content="Web applications, APIs and payment systems built for Kenya. ParkNairobi, TrainSMART, DaktariAssist and DRIP, all live.">
 <meta property="og:image" content="https://ray100-art.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,549 +20,325 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Brian Ndung'u","jobTitle":"Software Engineer","url":"https://ray100-art.github.io/","email":"mailto:ndungub058@gmail.com","address":{"@type":"PostalAddress","addressCountry":"KE"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Chuka University"},"sameAs":["https://github.com/ray100-art","https://www.linkedin.com/in/brian-ndung-u-7a0a31345/"]}
+{"@context":"https://schema.org","@type":"Person","name":"Brian Ndung'u","jobTitle":"Software Engineer","url":"https://ray100-art.github.io/","email":"mailto:ndungub058@gmail.com","address":{"@type":"PostalAddress","addressCountry":"KE"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Chuka University"},"knowsAbout":["Java","Spring Boot","Python","FastAPI","React","TypeScript","PostgreSQL","M-Pesa Daraja API"],"sameAs":["https://github.com/ray100-art","https://www.linkedin.com/in/brian-ndung-u-7a0a31345/"]}
 </script>
 <style>
 :root{
-  --bg:#f4f1ea; --panel:#fbf9f4; --panel-2:#efebe2;
-  --line:#e0dacd; --line-2:#cfc7b8;
-  --text:#1f1d1a; --text-2:#4f4a43; --muted:#6c665c;
-  --accent:#17493a; --accent-hover:#10372b; --accent-soft:#e3ece6; --accent-ink:#ffffff;
-  --ochre:#e8b659; --ochre-ink:#8a5a12; --on-dark:#f4f1ea; --on-dark-2:#b9cfc4; --ink:#1f1d1a;
-  --ok:#17493a; --err:#a3341f;
-  --sans:'Instrument Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
-  --wrap:1180px; --r:10px;
+  --paper:#faf9f6; --paper-2:#f2f0eb; --ink:#161616; --ink-2:#3d3a36; --muted:#6b665f;
+  --line:#e4e0d8; --accent:#1d4d3c; --accent-2:#143a2d;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --wrap:1120px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-a:hover{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-img,svg{max-width:100%}
-h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;font-weight:600}
-p{margin:0}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
-.mono{font-family:var(--mono)}
-.label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-.muted{color:var(--muted)}
-.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 12px;z-index:100}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent-2);text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{margin:0;font-weight:500;color:var(--ink)}
+p{margin:0 0 1em}
+ul{margin:0;padding:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;z-index:100}
 .skip:focus{left:8px}
 
-/* nav */
-.nav{position:sticky;top:0;z-index:50;background:rgba(244,241,234,.9);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
-.nav.scrolled{border-bottom-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;font-family:var(--mono);font-size:13px}
-.nav-links{display:flex;gap:26px;align-items:center}
-.nav-links a{color:var(--text-2)}
-.nav-links a:hover{color:var(--accent)}
-.nav-cta{padding:8px 14px;border:1px solid var(--accent);color:var(--accent)!important;border-radius:6px}
-.nav-cta:hover{background:var(--accent);color:var(--accent-ink)!important}
-.menu-btn{display:none;background:none;border:1px solid var(--line-2);color:var(--text);border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer}
+/* header */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(250,249,246,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand:hover{color:var(--ink);text-decoration:none}
+.site-nav{display:flex;gap:28px;font-size:15px}
+.site-nav a{color:var(--ink-2);text-decoration:none}
+.site-nav a:hover{color:var(--ink);text-decoration:underline}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 21px;border-radius:6px;font-weight:600;font-size:15px;border:1px solid var(--line-2);transition:transform .15s,background .15s,color .15s,border-color .15s}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
-.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--accent-ink)}
-.btn:active{transform:translateY(1px)}
-
-/* hero */
-.hero{padding:88px 0 96px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-.status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;color:var(--text-2)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.hero h1{font-size:clamp(40px,6vw,66px);line-height:1.03;margin:22px 0 22px}
-.hero h1 span{color:var(--muted)}
-.hero p.lead{font-size:19px;color:var(--text-2);max-width:540px}
-.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
-.hero .facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:36px;font-family:var(--mono);font-size:13px;color:var(--muted)}
-
-/* diagram */
-.diagram{margin:0;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);font-family:var(--mono);font-size:12px;display:flex;flex-direction:column;gap:12px}
-.diagram figcaption{display:flex;justify-content:space-between;color:var(--muted)}
-.diagram .row{display:grid;gap:10px}
-.diagram .row.two{grid-template-columns:1fr 1fr}
-.diagram .row.three{grid-template-columns:1fr 1fr 1fr}
-.node{padding:12px 10px;border:1px solid var(--line-2);border-radius:6px;text-align:center;background:var(--panel-2);line-height:1.5}
-.node small{display:block;color:var(--muted);font-size:11px}
-.node.core{border-color:var(--accent);background:var(--accent-soft);text-align:left;padding:14px 16px}
-.node.core b{color:var(--accent);font-weight:500}
-.flow{text-align:center;color:var(--muted);font-size:11px}
+/* intro */
+.intro{padding:104px 0 88px}
+.intro h1{font-family:var(--serif);font-size:clamp(36px,5.2vw,60px);line-height:1.08;letter-spacing:-.015em;max-width:880px}
+.intro h1 em{font-style:italic;color:var(--accent)}
+.intro .sub{margin-top:28px;max-width:640px;font-size:19px;color:var(--ink-2)}
+.intro .links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:32px;font-size:16px}
+.avail{display:inline-flex;align-items:center;gap:8px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.avail::before{content:"";width:7px;height:7px;border-radius:50%;background:#2f8a5b}
 
 /* sections */
-section{padding:96px 0;border-top:1px solid var(--line)}
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.sec-head h2{font-size:clamp(28px,3.4vw,38px);margin-top:10px}
-.sec-head .aside{font-family:var(--mono);font-size:13px;color:var(--muted)}
+section{padding:80px 0;border-top:1px solid var(--line)}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:48px}
+.sec-title h2{font-family:var(--serif);font-size:clamp(28px,3.4vw,38px);letter-spacing:-.01em}
+.sec-title p{margin:0;font-size:15px;color:var(--muted);max-width:420px}
 
-/* case cards */
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card{display:flex;flex-direction:column;gap:14px;padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--accent);transform:translateY(-2px);color:inherit;box-shadow:0 10px 24px -18px rgba(31,29,26,.35)}
-.card h3{font-size:26px}
-.card p{color:var(--text-2);font-size:15.5px}
-.card .stack{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:auto}
-.card .go{font-family:var(--mono);font-size:13px;color:var(--accent)}
+/* projects */
+.project{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:start;padding:56px 0;border-top:1px solid var(--line)}
+.project:first-of-type{border-top:0;padding-top:8px}
+.shot{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper-2);box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -20px rgba(0,0,0,.25);transition:box-shadow .2s}
+.shot:hover{box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -20px rgba(0,0,0,.35)}
+.shot img{aspect-ratio:16/10;width:100%;object-fit:cover;object-position:top}
+.project h3{font-family:var(--serif);font-size:32px;letter-spacing:-.01em;line-height:1.15}
+.project .what{margin:6px 0 18px;color:var(--muted);font-size:15px}
+.project p{color:var(--ink-2)}
+.project ul{list-style:disc;padding-left:20px;color:var(--ink-2);font-size:16px;display:grid;gap:6px;margin-bottom:20px}
+.project .stack{font-size:14px;color:var(--muted);margin-bottom:18px}
+.project .stack b{font-weight:600;color:var(--ink-2)}
+.project .actions{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;font-weight:500}
+.disclaimer{margin-top:16px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.hosting-note{font-size:14px;color:var(--muted)}
 
-/* case study */
-.case{padding:72px 0;border-top:1px dashed var(--line)}
-.case:first-of-type{border-top:0;padding-top:24px}
-.case-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:56px}
-.case-meta{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:18px}
-.case-meta h3{font-size:34px}
-.case-meta dl{margin:0;display:flex;flex-direction:column;gap:12px;font-size:14px}
-.case-meta dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.case-meta dd{margin:2px 0 0;color:var(--text-2)}
-.case-links{display:flex;flex-wrap:wrap;gap:10px}
-.case-links a{font-family:var(--mono);font-size:13px;padding:8px 12px;border:1px solid var(--line-2);border-radius:6px}
-.case-body{display:flex;flex-direction:column;gap:30px}
-.case-body h4{margin:0 0 10px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:500}
-.case-body p{color:var(--text-2)}
-.case-body ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
-.case-body li{position:relative;padding-left:22px;color:var(--text-2)}
-.case-body li::before{content:"→";position:absolute;left:0;color:var(--accent);font-family:var(--mono);font-size:14px}
-.case-body li b{color:var(--text);font-weight:600}
-.pipeline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--mono);font-size:12px}
-.pipeline span{padding:8px 12px;border:1px solid var(--line-2);border-radius:6px;background:var(--panel)}
-.pipeline i{font-style:normal;color:var(--muted)}
-.note{padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:14px;color:var(--text-2)}
-
-/* more work */
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
-.more a{padding:20px;border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;gap:8px}
-.more a:hover{border-color:var(--accent);color:inherit}
-.more b{font-weight:600}
-.more span{font-size:14px;color:var(--text-2)}
-.more small{font-family:var(--mono);font-size:12px;color:var(--muted)}
-
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.skill{padding:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
-.skill h3{font-size:19px;margin-bottom:14px}
-.skill ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:15px;color:var(--text-2)}
-.skill li::before{content:"· ";color:var(--accent)}
-.stack-table{margin-top:28px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.stack-row{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line);font-size:15px}
-.stack-row:first-child{border-top:0}
-.stack-row div{padding:14px 20px}
-.stack-row div:first-child{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--panel)}
+/* other work */
+.other{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:24px;border-top:1px solid var(--line)}
+.other div{padding:24px 0}
+.other h3{font-size:17px;font-weight:600;margin-bottom:4px}
+.other p{font-size:15px;color:var(--ink-2);margin-bottom:8px}
+.other small{display:block;font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.other a{font-size:15px}
 
 /* about */
-.about{display:grid;grid-template-columns:1.2fr .8fr;gap:56px}
-.about p{color:var(--text-2);font-size:18px;margin-bottom:18px}
-.about p strong{color:var(--text);font-weight:600}
-.principles{display:flex;flex-direction:column;gap:16px}
-.principle{padding:18px 20px;border-left:2px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
-.principle b{display:block;margin-bottom:4px}
-.principle span{font-size:15px;color:var(--text-2)}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:64px}
+.about p{font-size:18px;color:var(--ink-2)}
+.skills{margin:0;display:grid;gap:18px}
+.skills div{border-top:1px solid var(--line);padding-top:14px}
+.skills dt{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.skills dd{margin:0;font-size:16px;color:var(--ink)}
 
 /* contact */
-.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
-.contact h2{font-size:clamp(32px,4vw,48px);margin:10px 0 18px}
-.contact .lead{color:var(--text-2);font-size:18px;margin-bottom:28px}
-.channels{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.channels a{display:flex;justify-content:space-between;gap:16px;padding:16px 20px;background:var(--panel);font-size:15px}
-.channels a span:first-child{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
-form{display:flex;flex-direction:column;gap:16px;padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
-.field{display:flex;flex-direction:column;gap:6px}
-.field label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.field input,.field textarea{background:#fff;border:1px solid var(--line-2);border-radius:6px;color:var(--text);font:inherit;font-size:16px;padding:12px 14px}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
-.field textarea{min-height:140px;resize:vertical}
-.form-status{font-family:var(--mono);font-size:13px;min-height:20px}
-.form-status.ok{color:var(--ok)}.form-status.err{color:var(--err)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.contact .lead{font-size:18px;color:var(--ink-2);max-width:460px}
+.channels{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+.channels li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.channels span{color:var(--muted)}
+form{display:grid;gap:16px}
+.field{display:grid;gap:6px}
+.field label{font-size:14px;font-weight:500;color:var(--ink-2)}
+.field input,.field textarea{width:100%;background:#fff;border:1px solid #d6d1c7;border-radius:6px;padding:11px 13px;font:inherit;font-size:16px;color:var(--ink)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,77,60,.12)}
+.field textarea{min-height:150px;resize:vertical}
+.send{justify-self:start;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer}
+.send:hover{background:#000}
+.send:disabled{opacity:.6;cursor:default}
+.form-status{font-size:14px;min-height:22px;margin:0}
+.form-status.ok{color:#1f6b45}.form-status.err{color:#a3341f}
 .hp{position:absolute;left:-9999px}
 
-footer{border-top:1px solid var(--line);padding:32px 0;font-family:var(--mono);font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
 
-
-/* ---- colour blocks & weight ---- */
-h1,h2,h3{font-weight:700}
-.hero h1{font-size:clamp(44px,6.4vw,76px);letter-spacing:-.035em;line-height:.98}
-.hero h1 span{color:var(--accent)}
-.hero p.lead{color:var(--text-2);font-size:20px}
-.sec-head h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.03em}
-.label{color:var(--ochre-ink);font-weight:500}
-.nav-cta{background:var(--accent);color:var(--on-dark)!important;border-color:var(--accent)}
-.nav-cta:hover{background:var(--accent-hover);color:var(--on-dark)!important}
-.dot{background:var(--ochre-ink)}
-
-.diagram{background:var(--accent);border-color:var(--accent);color:var(--on-dark);box-shadow:0 24px 48px -28px rgba(23,73,58,.55)}
-.diagram figcaption{color:var(--on-dark-2)}
-.node{background:rgba(244,241,234,.06);border-color:rgba(244,241,234,.2);color:var(--on-dark)}
-.node small,.flow{color:var(--on-dark-2)}
-.node.core{background:var(--ochre);border-color:var(--ochre);color:var(--ink)}
-.node.core b{color:var(--ink);font-weight:700}
-.node.core .muted{color:#4a3a14}
-
-.card h3{font-size:28px}
-.card.feature{background:var(--accent);border-color:var(--accent);color:var(--on-dark)}
-.card.feature p{color:var(--on-dark-2)}
-.card.feature .label,.card.feature .go{color:var(--ochre)}
-.card.feature .stack{color:var(--on-dark-2)}
-.card.feature:hover{border-color:var(--ochre)}
-
-.case-meta h3{font-size:38px;letter-spacing:-.03em}
-.case-body h4{color:var(--ochre-ink)}
-.principle{border-left:3px solid var(--ochre-ink)}
-.principle b{font-weight:700}
-.skill h3{font-size:20px}
-.skill li::before{color:var(--ochre-ink)}
-.stack-row div:first-child{background:var(--panel-2)}
-
-section.band{background:var(--accent);border-top:0;color:var(--on-dark)}
-.band .label{color:var(--ochre)}
-.band h2{color:var(--on-dark)}
-.band .lead{color:var(--on-dark-2)}
-.band .channels{border-color:rgba(244,241,234,.2);gap:0}
-.band .channels a{background:rgba(244,241,234,.06);border-top:1px solid rgba(244,241,234,.14);color:var(--on-dark)}
-.band .channels a:first-child{border-top:0}
-.band .channels a span:first-child{color:var(--ochre)}
-.band .channels a:hover{background:rgba(244,241,234,.12);color:var(--on-dark)}
-.band form{background:var(--bg);border-color:var(--bg);color:var(--text);box-shadow:0 24px 48px -28px rgba(0,0,0,.45)}
-.band a:focus-visible,.band :focus-visible{outline-color:var(--ochre)}
-
-footer{background:var(--ink);border-top:0;color:#d9c9a8}
-footer a:hover{color:var(--ochre)}
-
-/* reveal */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.card:hover{transform:none}}
-
-/* responsive */
-@media (max-width:960px){
-  .hero .wrap,.about,.contact{grid-template-columns:1fr}
-  .case-grid{grid-template-columns:1fr;gap:28px}
-  .case-meta{position:static}
-  .skills,.more{grid-template-columns:1fr 1fr}
+@media (max-width:900px){
+  .project{grid-template-columns:1fr;gap:28px}
+  .about,.contact{grid-template-columns:1fr;gap:40px}
+  .other{grid-template-columns:1fr 1fr}
 }
-@media (max-width:720px){
-  .wrap{padding:0 16px}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
   .menu-btn{display:block}
-  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 16px}
-  .nav-links.open{display:flex}
-  .nav-links a{padding:12px 0;width:100%}
-  .nav-cta{margin-top:8px;text-align:center}
-  .hero{padding:56px 0 64px}
-  section{padding:64px 0}
-  .cards,.skills,.more{grid-template-columns:1fr}
-  .diagram .row.three{grid-template-columns:1fr}
-  .stack-row{grid-template-columns:1fr}
-  .card,.skill,form{padding:22px}
+  .site-nav{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:4px 20px 12px}
+  .site-nav.open{display:flex}
+  .site-nav a{padding:12px 0;border-top:1px solid var(--line)}
+  .site-nav a:first-child{border-top:0}
+  .intro{padding:64px 0 56px}
+  .intro .sub{font-size:17px}
+  section{padding:56px 0}
+  .sec-title{margin-bottom:32px}
+  .project{padding:40px 0}
+  .project h3{font-size:28px}
+  .other{grid-template-columns:1fr}
+  .about p,.contact .lead{font-size:17px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="top">
+<header class="site-head">
   <div class="wrap">
-    <a href="#top" aria-label="Brian Ndung'u, back to top"><span style="color:var(--accent)">~/</span>brian-ndungu</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">menu</button>
-    <nav class="nav-links" id="nav-links" aria-label="Primary">
-      <a href="#work">work</a>
-      <a href="#skills">skills</a>
-      <a href="#about">about</a>
-      <a href="https://github.com/ray100-art">github ↗</a>
-      <a href="#contact" class="nav-cta">contact</a>
+    <a class="brand" href="#main">Brian Ndung'u</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/ray100-art">GitHub</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-<div class="hero">
+<div class="intro">
   <div class="wrap">
-    <div>
-      <div class="status"><span class="dot" aria-hidden="true"></span>Open to backend, full-stack &amp; AI engineering roles</div>
-      <h1>Brian Ndung'u <span>builds the part of the system you can't see, and makes it reliable.</span></h1>
-      <p class="lead">Software engineer in Kenya focused on backend systems, APIs, and AI &amp; machine learning. I work in Java and Spring Boot, Python and FastAPI, and React with TypeScript.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#work">View case studies</a>
-        <a class="btn" href="#contact">Get in touch</a>
-      </div>
-      <div class="facts"><span>Computer Science · Chuka University</span><span>Based in Kenya</span></div>
+    <div class="avail">Available for full-time and contract work</div>
+    <h1>I build web applications for Kenya, and the APIs, databases and <em>M-Pesa payments</em> that keep them running.</h1>
+    <p class="sub">I'm a software engineer working mainly in Java and Spring Boot, Python and FastAPI, and React with TypeScript. Four of my projects are live below; you can open each one and use it.</p>
+    <div class="links">
+      <a href="mailto:ndungub058@gmail.com">ndungub058@gmail.com</a>
+      <a href="https://www.linkedin.com/in/brian-ndung-u-7a0a31345/">LinkedIn</a>
+      <a href="https://github.com/ray100-art">GitHub</a>
     </div>
-
-    <figure class="diagram" aria-label="Architecture of ParkNairobi, my flagship project">
-      <figcaption><span>parknairobi / architecture</span><span>live demo ↗</span></figcaption>
-      <div class="row two">
-        <div class="node">Browser<small>Leaflet map · OSRM routes</small></div>
-        <div class="node">Nginx<small>/api · /ws proxy</small></div>
-      </div>
-      <div class="flow">↓ JWT · REST · STOMP over WebSocket</div>
-      <div class="node core"><b>Spring Boot API</b><br><span class="muted">auth &amp; roles · bookings · pricing · rate limiting</span></div>
-      <div class="row three">
-        <div class="node">MySQL<small>Flyway V1–V8</small></div>
-        <div class="node">M-Pesa<small>idempotent callback</small></div>
-        <div class="node">Sensors<small>bay entry / exit</small></div>
-      </div>
-    </figure>
   </div>
 </div>
 
 <section id="work">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div><div class="label">Selected work</div><h2>Case studies</h2></div>
-      <div class="aside">problem → design → trade-offs → result</div>
+    <div class="sec-title">
+      <h2>Selected work</h2>
+      <p class="hosting-note">The demos run on free hosting. If a page is slow the first time, its server is waking up; give it up to a minute.</p>
     </div>
 
-    <div class="cards">
-      <a class="card feature reveal" href="#parknairobi">
-        <span class="label">01 · Flagship · Full stack</span>
+    <article class="project" id="parknairobi">
+      <a class="shot" href="https://parknairobi.netlify.app" aria-label="Open the ParkNairobi live site">
+        <img src="img/parknairobi.webp" width="1200" height="750" alt="ParkNairobi sign-in page with a live parking-lot preview showing free, reserved and occupied bays" loading="lazy">
+      </a>
+      <div>
         <h3>ParkNairobi</h3>
-        <p>Smart parking for Kenyan towns. Live bay availability over WebSockets, route navigation, and M-Pesa payments that settle exactly once, even when the callback is retried.</p>
-        <span class="stack">Java 21 · Spring Boot 3 · MySQL · WebSocket · Docker</span>
-        <span class="go">Read case study →</span>
+        <p class="what">Smart parking for Kenyan towns</p>
+        <p>Drivers find a free bay on a map, hold it for 15 minutes and pay with M-Pesa. Bay status comes from entry and exit sensor events and is pushed to every open map over WebSockets, so nobody has to refresh.</p>
+        <ul>
+          <li>M-Pesa callbacks are idempotent: Safaricom can send the same result twice, and a payment still settles only once.</li>
+          <li>JWT auth with driver and admin roles, checked on the WebSocket channel as well as the REST API.</li>
+          <li>Eight Flyway migrations own the schema; the whole stack runs from Docker Compose.</li>
+        </ul>
+        <p class="stack"><b>Java 21 · Spring Boot 3</b> · MySQL · STOMP WebSocket · Leaflet · Docker · Netlify, Render and TiDB Cloud</p>
+        <div class="actions">
+          <a href="https://parknairobi.netlify.app">Live site</a>
+          <a href="https://github.com/ray100-art/Park-Nairobi-Backend">API source</a>
+          <a href="https://github.com/ray100-art/Park-Nairobi-Frontend">Web source</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="trainsmart">
+      <a class="shot" href="https://trainsmart-fronted.vercel.app/verify" aria-label="Open the TrainSMART live demo">
+        <img src="img/trainsmart.webp" width="1200" height="750" alt="TrainSMART public certificate verification page" loading="lazy">
       </a>
-      <a class="card reveal" href="#daktari">
-        <span class="label">02 · AI &amp; machine learning</span>
+      <div>
+        <h3>TrainSMART</h3>
+        <p class="what">A registry for healthcare-worker training</p>
+        <p>During my internship at the Ministry of Health I came across an ageing registry for HIV-programme training records. I designed and built a replacement on my own time: training sessions, attendance and test scores, a certificate approval pipeline, and a public page where anyone can check a certificate, including pre-2018 serials.</p>
+        <ul>
+          <li>Six roles, from trainer to system admin, with county and site staff limited to their own data.</li>
+          <li>Cookie-based JWT with CSRF protection, optional TOTP two-factor sign-in, rate limits and a full audit log.</li>
+          <li>Eleven Alembic migrations, 28 pytest tests, and indexes and caching sized for national use.</li>
+        </ul>
+        <p class="stack"><b>Python · FastAPI</b> · PostgreSQL · SQLAlchemy 2 · <b>React 19 · TypeScript</b> · TanStack Query · Zod</p>
+        <div class="actions">
+          <a href="https://trainsmart-fronted.vercel.app">Live demo</a>
+          <a href="https://github.com/ray100-art/trainsmart-backend">API source</a>
+          <a href="https://github.com/ray100-art/trainsmart-fronted">Web source</a>
+        </div>
+        <p class="disclaimer">An independent project and a proposal, not an official Ministry of Health or NASCOP system. The live site is a demo.</p>
+      </div>
+    </article>
+
+    <article class="project" id="daktariassist">
+      <a class="shot" href="https://daktariassist.onrender.com" aria-label="Open the DaktariAssist live site">
+        <img src="img/daktariassist.webp" width="1200" height="750" alt="DaktariAssist showing a NEWS2 score, safety alerts and an AI second opinion for a sample malaria case" loading="lazy">
+      </a>
+      <div>
         <h3>DaktariAssist</h3>
-        <p>An AI second opinion for Kenyan clinicians. Checks a diagnosis against vitals and symptoms and returns red flags, differentials and tests as typed, structured JSON.</p>
-        <span class="stack">Java 21 · Spring Boot 3.3 · Llama 3.3 70B · Groq</span>
-        <span class="go">Read case study →</span>
+        <p class="what">A second opinion for clinicians</p>
+        <p>A clinician enters a patient's symptoms, observations and proposed diagnosis. Fixed, tested rules calculate NEWS2, qSOFA and red-flag alerts first, so the safety checks work even if the AI is down. A language model then reviews the diagnosis, suggests differentials and tests available in Kenya, and answers follow-up questions.</p>
+        <ul>
+          <li>The model's reply is parsed into validated, size-limited objects and never rendered as HTML.</li>
+          <li>Case text is fenced off as data to resist prompt injection, behind a strict Content-Security-Policy.</li>
+          <li>Per-client rate limits keep a public demo from draining the API key.</li>
+        </ul>
+        <p class="stack"><b>Java 21 · Spring Boot 4</b> · Groq (GPT-OSS 120B) · vanilla JS · Docker · GitHub Actions</p>
+        <div class="actions">
+          <a href="https://daktariassist.onrender.com">Live site</a>
+          <a href="https://github.com/ray100-art/DaktariAssist">Source</a>
+        </div>
+        <p class="disclaimer">A decision-support prototype, not a medical device. It has not been clinically validated.</p>
+      </div>
+    </article>
+
+    <article class="project" id="drip">
+      <a class="shot" href="https://dripkenya.netlify.app" aria-label="Open the DRIP store">
+        <img src="img/drip.webp" width="1200" height="750" alt="DRIP online store home page with fashion, electronics and shoe categories" loading="lazy">
       </a>
-      <a class="card reveal" href="#drip">
-        <span class="label">03 · E-commerce</span>
-        <h3>DRIP Commerce</h3>
-        <p>A fashion store's REST API and storefront: JWT sign-in, catalogue, an order lifecycle, and M-Pesa STK Push checkout.</p>
-        <span class="stack">Java 17 · Spring Boot 3.2 · Spring Security · JPA · MySQL</span>
-        <span class="go">Read case study →</span>
-      </a>
-      <a class="card reveal" href="#school">
-        <span class="label">04 · Desktop</span>
+      <div>
+        <h3>DRIP</h3>
+        <p class="what">An online store</p>
+        <p>A complete shop with 173 products across nine categories. Customers can check out as guests, pay by M-Pesa or on delivery, and follow their order from a tracking link. Admins manage products, photos, orders and customers.</p>
+        <ul>
+          <li>Prices, delivery fees and stock are calculated on the server, never trusted from the browser.</li>
+          <li>Emailed password resets and order updates, and sign-in that pauses after five wrong passwords.</li>
+          <li>A sitemap built from the live catalogue, plus product structured data for search results.</li>
+        </ul>
+        <p class="stack"><b>Java 17 · Spring Boot 3</b> · Spring Security · JPA · MySQL · vanilla JS · Netlify and Render</p>
+        <div class="actions">
+          <a href="https://dripkenya.netlify.app">Live store</a>
+          <a href="https://github.com/ray100-art/DRIP---ECOMMERCE-BACKEND">API source</a>
+          <a href="https://github.com/ray100-art/DRIP--ECOMMERCE-FRONTED">Web source</a>
+        </div>
+      </div>
+    </article>
+
+    <h3 style="font-family:var(--serif);font-size:24px;margin-top:40px">Other projects</h3>
+    <div class="other">
+      <div>
         <h3>School Record Management</h3>
-        <p>A desktop system for students, grades, attendance and fees, with admin and teacher roles and a layered FXML → controller → DAO design.</p>
-        <span class="stack">Java 21 · JavaFX 21 · PostgreSQL · JUnit 5</span>
-        <span class="go">Read case study →</span>
-      </a>
-    </div>
-
-    <!-- Case studies -->
-    <div style="margin-top:72px">
-
-    <article class="case" id="parknairobi">
-      <div class="case-grid">
-        <aside class="case-meta reveal">
-          <div class="label">01 · Flagship</div>
-          <h3>ParkNairobi</h3>
-          <dl>
-            <div><dt>Role</dt><dd>Sole engineer: backend, frontend and deployment</dd></div>
-            <div><dt>Stack</dt><dd>Java 21, Spring Boot 3, Spring Security, MySQL, Flyway, STOMP WebSocket, Leaflet, Docker, Nginx</dd></div>
-          </dl>
-          <div class="case-links">
-            <a href="https://ray100-art.github.io/Park-Nairobi-Frontend/">Live demo ↗</a>
-            <a href="https://github.com/ray100-art/Park-Nairobi-Backend">API code ↗</a>
-            <a href="https://github.com/ray100-art/Park-Nairobi-Frontend">Web code ↗</a>
-          </div>
-        </aside>
-        <div class="case-body reveal">
-          <div><h4>Problem</h4><p>Drivers in Kenyan towns lose time circling for parking, and operators have no live picture of which bays are free. Most people pay with M-Pesa, so payment has to work on a phone, over an unreliable network.</p></div>
-          <div><h4>What I built</h4>
-            <ul>
-              <li><b>A live map of bays</b> across Nairobi and other towns, with nearest-bay search from the driver's location (Haversine distance), an occupancy heatmap, and turn-by-turn routes from OSRM.</li>
-              <li><b>Bookings</b> that reserve a bay for 15 minutes, and sensor entry/exit events that keep each bay's status accurate.</li>
-              <li><b>Live updates:</b> every status change is broadcast over STOMP WebSockets, so every open map changes at once without refreshing.</li>
-              <li><b>An admin console</b> for occupancy, bookings and users.</li>
-            </ul>
-          </div>
-          <div><h4>Engineering decisions</h4>
-            <ul>
-              <li><b>Payments that settle once.</b> Safaricom can deliver the same M-Pesa callback more than once. A payment only moves from <span class="mono">PENDING</span>, so a repeat is ignored, and the amount paid is checked against the booking's price before it is accepted.</li>
-              <li><b>An authenticated webhook.</b> The callback has to be public, because Safaricom sends no token, so it is verified with a shared secret or Safaricom's IP ranges instead.</li>
-              <li><b>Access control in two layers:</b> stateless JWT with <span class="mono">DRIVER</span> and <span class="mono">ADMIN</span> roles in the security filter chain, plus <span class="mono">@PreAuthorize</span> on admin operations. The WebSocket channel checks the token too.</li>
-              <li><b>A versioned schema:</b> eight Flyway migrations own the database structure, so any environment can be rebuilt from scratch.</li>
-              <li><b>Protection from abuse:</b> a request rate-limiting filter, CORS rules, and every credential read from the environment.</li>
-            </ul>
-          </div>
-          <div><h4>Delivery</h4><p>Dockerfiles and <span class="mono">docker-compose</span> for the whole stack, with Nginx proxying <span class="mono">/api</span> and <span class="mono">/ws</span>. Unit tests cover the distance calculations and the slot service.</p></div>
-        </div>
+        <small>Java 21 · JavaFX · PostgreSQL</small>
+        <p>A desktop app for students, grades, attendance and fees, with admin and teacher logins.</p>
+        <a href="https://github.com/ray100-art/SchoolRecordManagementSystem">Source</a>
       </div>
-    </article>
-
-    <article class="case" id="daktari">
-      <div class="case-grid">
-        <aside class="case-meta reveal">
-          <div class="label">02 · AI &amp; ML</div>
-          <h3>DaktariAssist</h3>
-          <dl>
-            <div><dt>Role</dt><dd>Sole engineer: prompt design, API and UI</dd></div>
-            <div><dt>Stack</dt><dd>Java 21, Spring Boot 3.3, Jackson, Groq API, Llama 3.3 70B, GitHub Actions</dd></div>
-          </dl>
-          <div class="case-links"><a href="https://github.com/ray100-art/DaktariAssist">Code ↗</a></div>
-        </aside>
-        <div class="case-body reveal">
-          <div><h4>Problem</h4><p>Clinicians in busy Kenyan facilities often work without a colleague to sanity-check a diagnosis. General AI chat tools answer in free text, ignore the local disease burden, and are hard to build on reliably.</p></div>
-          <div><h4>How it works</h4>
-            <div class="pipeline" role="img" aria-label="Pipeline: case form, Spring Boot API, Llama 3.3 70B on Groq, JSON parsing, structured report">
-              <span>case form</span><i>→</i><span>Spring Boot API</span><i>→</i><span>Llama 3.3 70B · Groq</span><i>→</i><span>parse → typed objects</span><i>→</i><span>report</span>
-            </div>
-          </div>
-          <div><h4>Engineering decisions</h4>
-            <ul>
-              <li><b>Structured output, not chat.</b> The system prompt fixes a strict JSON schema: a green, amber or red consistency rating, red flags, 2–3 differential diagnoses, 3–5 tests, and one follow-up question.</li>
-              <li><b>Reliable parsing.</b> The service strips stray Markdown fences and parses the reply into typed Java objects. Failures come back as a structured <span class="mono">error</span> field instead of a crash.</li>
-              <li><b>Consistency:</b> temperature 0.2, so similar cases get similar answers.</li>
-              <li><b>Local context and tone.</b> The prompt covers malaria, typhoid, TB, HIV, brucellosis and meningitis, and phrases disagreement the way a supportive colleague would.</li>
-            </ul>
-          </div>
-          <p class="note">This is a decision-support prototype, not a medical device, and it has not been clinically validated. Clinical judgement stays with the clinician.</p>
-        </div>
+      <div>
+        <h3>DevApex Technologies</h3>
+        <small>Next.js · TypeScript · Prisma</small>
+        <p>A company website scoring 100 for accessibility and SEO in Lighthouse.</p>
+        <a href="https://github.com/ray100-art/DevApex-Technologies">Source</a>
       </div>
-    </article>
-
-    <article class="case" id="drip">
-      <div class="case-grid">
-        <aside class="case-meta reveal">
-          <div class="label">03 · E-commerce</div>
-          <h3>DRIP Commerce</h3>
-          <dl>
-            <div><dt>Role</dt><dd>Sole engineer: API and storefront</dd></div>
-            <div><dt>Stack</dt><dd>Java 17, Spring Boot 3.2, Spring Security, JJWT, JPA/Hibernate, MySQL, vanilla JS</dd></div>
-          </dl>
-          <div class="case-links">
-            <a href="https://github.com/ray100-art/DRIP---ECOMMERCE-BACKEND">API code ↗</a>
-            <a href="https://github.com/ray100-art/DRIP--ECOMMERCE-FRONTED">Storefront code ↗</a>
-          </div>
-        </aside>
-        <div class="case-body reveal">
-          <div><h4>What I built</h4>
-            <ul>
-              <li><b>Accounts:</b> passwords hashed with BCrypt, and a signed JWT on login that a request filter validates on every later call.</li>
-              <li><b>Catalogue and orders:</b> full product CRUD, seeded on first start, and orders that move through <span class="mono">pending → processing → shipped → delivered</span>.</li>
-              <li><b>M-Pesa checkout:</b> STK Push to the customer's phone, accepting <span class="mono">07…</span>, <span class="mono">01…</span>, <span class="mono">+254…</span> and <span class="mono">254…</span> number formats, plus Safaricom's callback.</li>
-              <li><b>Storefront:</b> search, wishlist, a cart that survives reloads, and an admin page.</li>
-            </ul>
-          </div>
-          <div><h4>Next steps</h4><p>The repository lists its roadmap openly: lock management endpoints to admins, record payment status on the order from the callback, cache the Daraja token, and add integration tests. ParkNairobi's payment and access-control design is where these were carried further.</p></div>
-        </div>
+      <div>
+        <h3>Expert Diagnostic System</h3>
+        <small>Prolog</small>
+        <p>A rule-based system that diagnoses common computer faults and explains how it got there.</p>
+        <a href="https://github.com/ray100-art/ExpertDiagnosticSystem">Source</a>
       </div>
-    </article>
-
-    <article class="case" id="school">
-      <div class="case-grid">
-        <aside class="case-meta reveal">
-          <div class="label">04 · Desktop</div>
-          <h3>School Record Management</h3>
-          <dl>
-            <div><dt>Role</dt><dd>Sole engineer</dd></div>
-            <div><dt>Stack</dt><dd>Java 21 (modules), JavaFX 21, FXML, PostgreSQL, JDBC, jBCrypt, JUnit 5, GitHub Actions</dd></div>
-          </dl>
-          <div class="case-links"><a href="https://github.com/ray100-art/SchoolRecordManagementSystem">Code ↗</a></div>
-        </aside>
-        <div class="case-body reveal">
-          <div><h4>What I built</h4>
-            <ul>
-              <li><b>Day-to-day school records:</b> students, teachers, subjects, grades, attendance filtered by date, and fee payments.</li>
-              <li><b>Secure sign-in:</b> BCrypt at cost 12, with admin and teacher roles.</li>
-              <li><b>A database that sets itself up:</b> tables are created on first launch and a default admin account is seeded.</li>
-            </ul>
-          </div>
-          <div><h4>Design</h4><p>Every screen follows <span class="mono">FXML view → controller → DAO → PostgreSQL</span>, so the interface, the logic and the SQL stay separate and can be tested on their own. JUnit tests cover the student data-access layer, and CI builds every push.</p></div>
-        </div>
-      </div>
-    </article>
-
-    </div>
-
-    <div class="more reveal" aria-label="More projects">
-      <a href="https://github.com/ray100-art/ExpertDiagnosticSystem"><small>AI · Prolog</small><b>Expert Diagnostic System ↗</b><span>A rule-based expert system that diagnoses 11 computer faults and explains its reasoning.</span></a>
-      <a href="https://github.com/ray100-art/TournamentSortAlgorithm"><small>Algorithms · C++</small><b>Tournament Sort ↗</b><span>O(n log n) knockout-bracket sorting that replays only the winner's path after each pick.</span></a>
-      <a href="https://github.com/ray100-art/SelectionSortAlgorithm"><small>Algorithms · C</small><b>Selection Sort ↗</b><span>Strict ANSI C with heap allocation and validated input.</span></a>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><div class="label">Capabilities</div><h2>What I bring to a team</h2></div>
-    </div>
-    <div class="skills">
-      <div class="skill reveal"><h3>Backend &amp; APIs</h3><ul>
-        <li>RESTful API design: validation, pagination, error contracts, OpenAPI</li>
-        <li>JWT authentication, BCrypt, role-based access</li>
-        <li>Mobile-money payments with idempotent callbacks</li>
-        <li>Layered architecture, dependency injection, SOLID</li></ul></div>
-      <div class="skill reveal"><h3>Data</h3><ul>
-        <li>Relational modelling and normalisation</li>
-        <li>SQL, indexing, transactions</li>
-        <li>Migrations with Flyway and Alembic</li>
-        <li>ORMs (JPA/Hibernate, SQLAlchemy) with the SQL in view</li></ul></div>
-      <div class="skill reveal"><h3>AI &amp; machine learning</h3><ul>
-        <li>LLM applications: prompt design, structured outputs</li>
-        <li>Guardrails and failure handling around models</li>
-        <li>Knowledge representation and rule-based inference</li>
-        <li>ML fundamentals and model evaluation</li></ul></div>
-      <div class="skill reveal"><h3>Quality &amp; delivery</h3><ul>
-        <li>Unit, integration and end-to-end testing</li>
-        <li>CI with GitHub Actions; pull requests and code review</li>
-        <li>Docker, Nginx, Linux, cloud and static hosting</li></ul></div>
-      <div class="skill reveal"><h3>Frontend</h3><ul>
-        <li>React with TypeScript, Vite, Tailwind</li>
-        <li>TanStack Query and React Router</li>
-        <li>Maps with Leaflet; accessible, responsive layouts</li></ul></div>
-      <div class="skill reveal"><h3>Professional</h3><ul>
-        <li>Turning real-world problems into scoped software</li>
-        <li>Explaining trade-offs to non-technical stakeholders</li>
-        <li>Clear technical writing and documentation</li>
-        <li>Agile delivery with end-to-end ownership</li></ul></div>
-    </div>
-
-    <div class="stack-table reveal" role="table" aria-label="Technology stack">
-      <div class="stack-row" role="row"><div role="rowheader">Languages</div><div role="cell">Java · Python · TypeScript · JavaScript · SQL · C · C++ · Prolog</div></div>
-      <div class="stack-row" role="row"><div role="rowheader">Backend</div><div role="cell">Spring Boot (Web, Security, Data JPA) · FastAPI · SQLAlchemy · Pydantic · Hibernate</div></div>
-      <div class="stack-row" role="row"><div role="rowheader">Data</div><div role="cell">PostgreSQL · MySQL · SQLite · Flyway · Alembic</div></div>
-      <div class="stack-row" role="row"><div role="rowheader">AI / ML</div><div role="cell">LLM APIs (Groq, Llama) · structured outputs · expert systems</div></div>
-      <div class="stack-row" role="row"><div role="rowheader">Testing</div><div role="cell">JUnit 5 · pytest · Vitest · Testing Library · Playwright</div></div>
-      <div class="stack-row" role="row"><div role="rowheader">DevOps &amp; tools</div><div role="cell">Docker · Nginx · GitHub Actions · Git · Maven · Linux · Netlify</div></div>
     </div>
   </div>
 </section>
 
 <section id="about">
   <div class="wrap about">
-    <div class="reveal">
-      <div class="label">About</div>
-      <h2 style="font-size:clamp(28px,3.4vw,38px);margin:10px 0 24px">Engineering for the places I know</h2>
-      <p>I'm <strong>Brian Ndung'u</strong>, a software engineer studying Computer Science at <strong>Chuka University</strong> in Kenya.</p>
-      <p>I started with C, algorithms and logic programming, and moved into building complete systems: APIs, data models, payment flows and the interfaces people use on top of them.</p>
-      <p>Most of my projects start from a local problem, like parking in Nairobi, clinics without a second opinion, or schools running on paper. Mobile money, patchy networks and real users shape the engineering, and I like it that way.</p>
+    <div>
+      <div class="sec-title" style="margin-bottom:28px"><h2>About</h2></div>
+      <p>I trained in Computer Science at Chuka University. I started out with C, algorithms and Prolog, and these days I spend most of my time on complete systems: the data model, the API, the payment flow and the screens people actually use.</p>
+      <p>Most of what I build starts from a problem I've seen up close, like drivers circling Nairobi looking for parking, or clinics with no colleague to check a diagnosis. Building for Kenya means M-Pesa, phones on patchy networks, and servers that have to cope when a callback arrives twice. I like that those constraints are real.</p>
+      <p>I write tests, keep secrets out of the code, and leave a README that lets the next person run the project in five minutes.</p>
     </div>
-    <div class="principles reveal" aria-label="How I work">
-      <div class="principle"><b>Model the data first.</b><span>A correct schema makes everything built on top of it simpler.</span></div>
-      <div class="principle"><b>Design for failure.</b><span>Retries, timeouts, duplicate callbacks and bad input are part of the feature.</span></div>
-      <div class="principle"><b>Prove it works.</b><span>Tests against real systems wherever possible, not just mocks.</span></div>
-      <div class="principle"><b>Leave it readable.</b><span>Code, commits and docs written for the next engineer.</span></div>
-    </div>
+    <dl class="skills" aria-label="Skills">
+      <div><dt>Languages</dt><dd>Java, Python, TypeScript, JavaScript, SQL</dd></div>
+      <div><dt>Backend</dt><dd>Spring Boot, Spring Security, JPA/Hibernate, FastAPI, SQLAlchemy, Pydantic</dd></div>
+      <div><dt>Frontend</dt><dd>React, TanStack Query, React Hook Form, Tailwind CSS, Leaflet, plain HTML and CSS</dd></div>
+      <div><dt>Data</dt><dd>PostgreSQL, MySQL, Flyway, Alembic</dd></div>
+      <div><dt>Payments and AI</dt><dd>M-Pesa Daraja (STK Push), LLM APIs with structured output</dd></div>
+      <div><dt>Delivery</dt><dd>Docker, Nginx, GitHub Actions, JUnit, pytest, Render, Netlify, Vercel</dd></div>
+    </dl>
   </div>
 </section>
 
-<section id="contact" class="band">
+<section id="contact">
   <div class="wrap contact">
-    <div class="reveal">
-      <div class="label">Contact</div>
-      <h2>Let's build something reliable.</h2>
-      <p class="lead">I'm open to backend, full-stack and AI engineering roles and internships. Email is the fastest way to reach me.</p>
-      <div class="channels">
-        <a href="mailto:ndungub058@gmail.com"><span>Email</span><span>ndungub058@gmail.com</span></a>
-        <a href="https://www.linkedin.com/in/brian-ndung-u-7a0a31345/"><span>LinkedIn</span><span>brian-ndung-u ↗</span></a>
-        <a href="https://github.com/ray100-art"><span>GitHub</span><span>ray100-art ↗</span></a>
-        <a href="https://wa.me/254110908913"><span>WhatsApp</span><span>+254 110 908 913 ↗</span></a>
-      </div>
+    <div>
+      <div class="sec-title" style="margin-bottom:24px"><h2>Contact</h2></div>
+      <p class="lead">I'm looking for backend or full-stack roles, remote or in Kenya, and I take on freelance projects. Email is the quickest way to reach me.</p>
+      <ul class="channels">
+        <li><span>Email</span><a href="mailto:ndungub058@gmail.com">ndungub058@gmail.com</a></li>
+        <li><span>Phone / WhatsApp</span><a href="https://wa.me/254113544825">+254 113 544 825</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/brian-ndung-u-7a0a31345/">brian-ndung-u</a></li>
+        <li><span>GitHub</span><a href="https://github.com/ray100-art">ray100-art</a></li>
+      </ul>
     </div>
-    <form class="reveal" id="contact-form" action="https://formspree.io/f/mojkkyqn" method="POST">
+    <form id="contact-form" action="https://formspree.io/f/mojkkyqn" method="POST">
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-primary" type="submit" style="align-self:flex-start;cursor:pointer;font:inherit;font-weight:700">Send message</button>
+      <button class="send" type="submit">Send message</button>
       <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -572,38 +348,26 @@ footer a:hover{color:var(--ochre)}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year">2026</span> Brian Ndung'u</span>
-    <span>Hand-built HTML, CSS &amp; JS · <a href="https://github.com/ray100-art/ray100-art.github.io">source ↗</a></span>
+    <span>© <span id="year">2026</span> Brian Ndung'u · Kenya</span>
+    <a href="https://github.com/ray100-art/ray100-art.github.io">Site source</a>
   </div>
 </footer>
 
 <script>
 (function () {
-  var nav = document.querySelector('.nav');
-  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  var btn = document.querySelector('.menu-btn'), links = document.getElementById('nav-links');
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
   btn.addEventListener('click', function () {
-    var open = links.classList.toggle('open');
+    var open = nav.classList.toggle('open');
     btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Close' : 'Menu';
   });
-  links.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menu'; }
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
-  }
-
-  // Contact form: report the real outcome, never a fake success.
+  // Contact form: report what actually happened, and fall back to email on failure.
   var form = document.getElementById('contact-form'), status = document.getElementById('form-status');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -613,11 +377,11 @@ footer a:hover{color:var(--ochre)}
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         form.reset(); status.className = 'form-status ok';
-        status.textContent = 'Thanks, your message was sent. I will reply by email.';
+        status.textContent = "Thanks, your message was sent. I'll reply by email.";
       })
       .catch(function () {
         status.className = 'form-status err';
-        status.innerHTML = 'The message could not be sent. Please email <a href="mailto:ndungub058@gmail.com" style="text-decoration:underline">ndungub058@gmail.com</a> directly.';
+        status.innerHTML = 'The message could not be sent. Please email <a href="mailto:ndungub058@gmail.com">ndungub058@gmail.com</a> instead.';
       })
       .then(function () { submit.disabled = false; });
   });
