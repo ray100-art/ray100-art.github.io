@@ -97,6 +97,7 @@ a:hover { color: var(--accent-ink); text-decoration-thickness: 2px; }
 .glance div { border-top: 1px solid var(--line); padding-top: 10px; }
 .glance dt { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
 .glance dd { margin: 0; color: var(--ink-2); }
+.glance-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 
 /* What I work on: four areas under the intro */
 .caps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 0; margin: 64px 0 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-2); }
