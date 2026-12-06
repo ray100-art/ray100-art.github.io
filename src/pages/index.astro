@@ -4,7 +4,7 @@ import RepoLinks from '../components/RepoLinks.astro';
 import { projects, featured, inProgress, more, contact } from '../data/projects';
 
 const description =
-  "Brian Ndung'u is a software engineer in Kenya who builds web applications, APIs and M-Pesa payment flows in Java, Python and TypeScript.";
+  "Brian Ndung'u is a software engineer in Kenya working across AI, machine learning, automation, web and mobile apps.";
 
 const person = {
   '@context': 'https://schema.org',
@@ -15,7 +15,7 @@ const person = {
   email: `mailto:${contact.email}`,
   address: { '@type': 'PostalAddress', addressCountry: 'KE' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Chuka University' },
-  knowsAbout: ['Java', 'Spring Boot', 'Python', 'FastAPI', 'TypeScript', 'React', 'PostgreSQL', 'M-Pesa Daraja API'],
+  knowsAbout: ['Artificial intelligence', 'Machine learning', 'Automation', 'Android', 'Python', 'Java', 'Kotlin', 'TypeScript', 'React', 'M-Pesa Daraja API'],
   sameAs: [contact.github, contact.linkedin],
 };
 
@@ -30,10 +30,11 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
     <div class="wrap intro-grid">
       <div>
         <h1>Brian Ndung'u</h1>
-        <p class="role">Backend and full-stack software engineer in Kenya, open to remote roles</p>
+        <p class="role">Software engineer in Kenya working across AI, automation, web and mobile. Open to remote roles.</p>
         <p class="lede">
-          I build web applications from the database up: the data model, the API, the payment flow and the screens
-          people use. Most of my work is in Java with Spring Boot, Python with FastAPI, and TypeScript with React.
+          I build complete products: AI assistants whose output is checked before anyone sees it, machine-learning
+          research tested on data it has never seen, chatbots that run a business's WhatsApp, Android and React Native
+          apps, and web platforms with M-Pesa payments and live updates.
         </p>
         <div class="cta">
           <a class="btn btn-primary" href={contact.cv} download>Download CV <span class="btn-meta">PDF</span></a>
@@ -46,10 +47,10 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
       </div>
       <dl class="glance" aria-label="At a glance">
         <div><dt>Live projects</dt><dd>5 you can open and try, <a href="#work">listed below</a></dd></div>
-        <div><dt>Core stack</dt><dd>Java and Spring Boot, Python and FastAPI, TypeScript and React</dd></div>
-        <div><dt>Strengths</dt><dd>APIs and data models, M-Pesa payments, auth and security, testing</dd></div>
+        <div><dt>Languages</dt><dd>Python, Java, Kotlin, TypeScript, JavaScript, C, C++, SQL</dd></div>
+        <div><dt>Areas</dt><dd>AI and LLMs, machine learning, automation, Android and React Native, web platforms</dd></div>
         <div><dt>Location</dt><dd>Kenya, EAT (UTC+3), working hours overlap with the UK and Europe</dd></div>
-        <div><dt>Education</dt><dd>Computer Science, Chuka University</dd></div>
+        <div><dt>Education</dt><dd>BSc Computer Science, Chuka University</dd></div>
       </dl>
     </div>
   </div>
@@ -187,19 +188,24 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
         </p>
       </div>
       <dl class="skills" aria-label="Skills">
-        <div><dt>Languages</dt><dd>Java, Python, TypeScript, JavaScript, SQL, Kotlin, C, C++</dd></div>
+        <div><dt>Languages</dt><dd>Python, Java, Kotlin, TypeScript, JavaScript, C, C++, SQL, Prolog</dd></div>
         <div>
-          <dt>Backend</dt><dd>Spring Boot, Spring Security, JPA/Hibernate, FastAPI, SQLAlchemy, Node.js with Express</dd>
+          <dt>AI and machine learning</dt>
+          <dd>LLM integration (Claude, GPT-OSS, Llama), prompt engineering, validated model output, AI agents, LightGBM, pandas, backtesting and walk-forward validation</dd>
         </div>
         <div>
-          <dt>Frontend and mobile</dt>
-          <dd>React, Next.js, Tailwind CSS, TanStack Query, Leaflet, React Native with Expo, Jetpack Compose</dd>
+          <dt>Automation</dt>
+          <dd>WhatsApp AI chatbots, webhook workflows, data pipelines, scheduled jobs, CI/CD, Playwright</dd>
         </div>
-        <div><dt>Data</dt><dd>PostgreSQL, MySQL, SQLite, Flyway, Alembic, Prisma</dd></div>
-        <div><dt>Payments and AI</dt><dd>M-Pesa Daraja (STK Push), LLM APIs with validated JSON output, LightGBM</dd></div>
+        <div><dt>Mobile</dt><dd>Android with Kotlin and Jetpack Compose, React Native with Expo</dd></div>
         <div>
-          <dt>Testing and delivery</dt>
-          <dd>JUnit, pytest, Playwright, Docker, GitHub Actions, Render, Netlify, Vercel</dd>
+          <dt>Web</dt>
+          <dd>React, Next.js, Astro, Tailwind CSS, Spring Boot, FastAPI, Flask, Node.js with Express</dd>
+        </div>
+        <div><dt>Data</dt><dd>PostgreSQL, MySQL, SQLite, TiDB, Flyway, Alembic, Prisma</dd></div>
+        <div>
+          <dt>Delivery</dt>
+          <dd>Docker, GitHub Actions, Render, Netlify, Vercel, M-Pesa Daraja, JUnit, pytest</dd>
         </div>
       </dl>
     </div>
