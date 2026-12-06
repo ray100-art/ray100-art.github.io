@@ -70,7 +70,7 @@ export const projects: Project[] = [
     ],
     image: {
       src: '/img/parknairobi.webp',
-      alt: 'ParkNairobi sign-in page next to a live parking-lot preview with free, reserved and occupied bays',
+      alt: 'ParkNairobi driver dashboard: a map of Nairobi parking bays within a 5 km radius, with free, taken and reserved counts and a list of bays to book',
     },
     sections: [
       {
