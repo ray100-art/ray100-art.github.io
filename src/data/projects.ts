@@ -166,7 +166,7 @@ export const projects: Project[] = [
   {
     slug: 'daktariassist',
     category: 'AI · Healthcare',
-    blurb: 'A clinician enters a case. Safety scores run first, then an AI model reviews the diagnosis and suggests what else to rule out.',
+    blurb: 'A clinician fills in a case, or just describes the patient in a chat. Safety scores run first, then an AI model reviews the picture and suggests what else to rule out.',
     name: 'DaktariAssist',
     tagline: 'A second opinion for clinicians',
     kind: 'Web app',
@@ -174,11 +174,12 @@ export const projects: Project[] = [
     role: 'Sole developer',
     stack: ['Java 21', 'Spring Boot 4', 'Groq (GPT-OSS 120B)', 'JavaScript', 'Docker', 'GitHub Actions'],
     summary:
-      "A clinician enters a patient's symptoms, observations and proposed diagnosis. Fixed, tested rules calculate NEWS2, qSOFA and red-flag alerts first, so the safety checks work even when the AI is down. A language model then reviews the diagnosis, suggests differentials and tests available in Kenya, and answers follow-up questions.",
+      "A clinician enters a patient's symptoms, observations and, if they have one, a proposed diagnosis. Fixed, tested rules calculate NEWS2, qSOFA and red-flag alerts first, so the safety checks work even when the AI is down. A language model then reviews the case, suggests differentials and tests available in Kenya, and answers follow-up questions. For problems that don't need those observations, such as a rash or a red eye, a chat mode lets the clinician describe the patient in their own words, with no form.",
     highlights: [
       "The model's reply is parsed into validated, size-limited objects and never rendered as HTML.",
       'Separate scoring for pregnancy and postpartum (MEOWS) and IMCI danger signs for children.',
       'An evaluation script runs 20 Kenyan cases against the live server after every prompt change.',
+      'A chat mode with no form, for problems that blood pressure, glucose and the other observations would not help with.',
     ],
     live: 'https://daktariassist.onrender.com',
     repos: [{ label: 'Source', href: gh('DaktariAssist') }],
@@ -199,7 +200,8 @@ export const projects: Project[] = [
         points: [
           'Rule-based scores: NEWS2, qSOFA, MEOWS in pregnancy and postpartum, IMCI danger signs, and checks on glucose, weight and MUAC.',
           'An AI review of the proposed diagnosis, with differentials, investigations and red flags, then a follow-up chat on the same case.',
-          'A server-side guard that strips drug doses and formatting the model should not produce, and blocks names and ID numbers from being sent.',
+          'A chat mode with no form: the clinician describes the patient or asks any clinical question, and gets likely and dangerous causes, what to check next, tests, first steps and when to refer.',
+          'A server-side guard that strips drug doses and formatting the model should not produce, and a check in the browser that stops names, phone and ID numbers from being sent.',
           'A privacy page, an installable web app, and recent cases kept only in the browser session.',
         ],
       },
@@ -208,6 +210,7 @@ export const projects: Project[] = [
         body: [
           'The safety scores are deterministic Java with unit tests, and they run before the model is called. If Groq is slow or down, the clinician still gets the alerts.',
           "The model must answer in JSON that is parsed into typed objects with length limits. Anything that doesn't fit is rejected, and nothing it writes is ever inserted as HTML. Case text is fenced off as data in the prompt to make prompt injection harder.",
+          "Chat mode came from a simple observation: most conditions don't need every measurement, and a form that asks for blood pressure and glucose gets in the way of a question about a rash. Chat is kept separate from the case form, because the safety scores need real measurements and are only calculated there. It has its own instructions to the model but the same dose guard, identifier check and rate limit.",
           'Responses are not streamed. Streaming looks faster, but a JSON answer cannot be validated until it is complete, and showing half-validated medical advice is worse than waiting ten seconds.',
         ],
       },
