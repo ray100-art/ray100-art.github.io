@@ -440,31 +440,74 @@ export const projects: Project[] = [
   },
   {
     slug: 'orchestrator',
+    category: 'AI agents · Android',
+    blurb:
+      'One Android app for Claude, ChatGPT and Gemini on your own keys, with MCP tool-using agents, agent teams and scheduled or webhook automations, backed by a Python API.',
     name: 'Orchestrator',
-    tagline: 'An Android app for chatting with AI models using your own keys',
+    tagline: 'Chat, agents and automations across AI providers, from your phone',
     kind: 'Android app and API',
     status: 'in-progress',
     statusNote:
-      'Google sign-in, encrypted key storage, model lists and streaming chat work end to end. Agents and automations are still designed screens backed by sample data.',
+      'All seven build phases are complete, with 474 API tests and 116 Android unit tests passing. The API is being deployed to Render with a Neon Postgres database, and the signed APK will be published on GitHub.',
     role: 'Sole developer',
-    stack: ['Kotlin', 'Jetpack Compose', 'Python', 'FastAPI', 'PostgreSQL', 'Alembic'],
+    stack: [
+      'Kotlin',
+      'Jetpack Compose',
+      'Python',
+      'FastAPI',
+      'LangGraph',
+      'MCP',
+      'PostgreSQL',
+      'Docker',
+      'GitHub Actions',
+    ],
     summary:
-      'You add API keys for the AI providers you use, and the app lets you chat with any of their models in one place, with agents and automations planned next. Keys are encrypted on the server, and the app keeps its session token in the Android Keystore.',
-    repos: [{ label: 'Source', href: gh('Orchestrator'), private: true }],
+      'Orchestrator brings Claude, ChatGPT and Gemini into one Android app using the keys you already have. You can chat and compare models side by side, bring in your ChatGPT and Claude history and search all of it, and set up agents that use tools from MCP servers, work in teams and run on a schedule or from a webhook. Important agent steps wait for your approval on the phone, and every agent stays inside a token budget you set.',
+    highlights: [
+      'Streaming chat with Claude, ChatGPT and Gemini, with stop, regenerate, edit and version history',
+      'Agents built on LangGraph that use MCP tools, pause for approval and resume after a server restart',
+      'Automations on a weekday schedule or a secret webhook, and drafted from a plain-language description',
+      'Envelope-encrypted API keys, rotating refresh tokens and full-text search across imported chats',
+    ],
+    repos: [{ label: 'Source', href: gh('Orchestrator') }],
     sections: [
       {
-        heading: 'What works',
+        heading: 'Chat',
         points: [
-          'Google sign-in on Android, with the session token kept in the Android Keystore.',
-          'Saving provider API keys, which are checked against the provider and then encrypted with a master key the database never sees.',
-          "A list of the models each saved key can use, and chat with replies streamed as they're written.",
-          'Rate limits on chat, and tests for the account flow on both the app and the API.',
+          'Replies stream word by word from Claude, ChatGPT or Gemini, and keep being written on the server if the phone loses its connection.',
+          'Stop, regenerate or edit any message and move between versions. Compare sends one question to several providers at once.',
+          'Chats too long for the chosen model, missing or rejected keys, rate limits and provider outages each get a clear message.',
         ],
       },
       {
-        heading: 'Next',
+        heading: 'Imports and search',
+        points: [
+          'ChatGPT and Claude exports are read from the downloaded zip, with every version ChatGPT kept, and importing the same file twice adds nothing.',
+          'PostgreSQL full-text search finds any chat, imported or started in the app, with the matching words highlighted.',
+        ],
+      },
+      {
+        heading: 'Agents, teams and automations',
+        points: [
+          'Agents use tools from the MCP servers you add. Tools marked "ask first" pause the run until you approve or decline the exact call from your phone.',
+          'Runs are checkpointed with LangGraph, so they carry on from their last step after a restart without repeating finished tool calls. Monthly token budgets, step limits and time limits stop runaway work.',
+          'A lead agent can hand parts of a task to up to ten member agents, each with its own instructions, model and budget.',
+          'Automations run on chosen weekdays in your timezone or when another service calls a secret webhook. You can also describe one in your own words and get a complete draft to check.',
+        ],
+      },
+      {
+        heading: 'Security',
+        points: [
+          'Each API key is encrypted with its own AES-256-GCM data key, wrapped by a versioned master key that never touches the database.',
+          'Short-lived access tokens with rotating refresh tokens; reusing an old refresh token ends the whole session.',
+          'MCP servers must resolve to public addresses, webhook payloads are passed to agents as information rather than instructions, and logs redact keys, tokens and webhook secrets.',
+          'Deleting an account needs a fresh Google sign-in and removes everything in one transaction.',
+        ],
+      },
+      {
+        heading: 'How it was built',
         body: [
-          'Agents and scheduled automations. I studied n8n, LangGraph and CrewAI to decide how much of that to build myself before writing any of it.',
+          'Before each phase I studied how n8n, LangGraph and CrewAI handle the same problem and wrote the decisions down, then built the API and the Compose screens together with tests on both sides. GitHub Actions builds and signs the release APK, and the API ships as a Docker image.',
         ],
       },
     ],
@@ -638,7 +681,7 @@ export const projects: Project[] = [
 
 export const featured = projects.filter((p) => p.status === 'live' && p.image);
 /** Unfinished work shown on the home page; the rest stays in the "More projects" table. */
-const inProgressOnHome = ['scoutbridge', 'cryptobot'];
+const inProgressOnHome = ['orchestrator', 'scoutbridge', 'cryptobot'];
 export const inProgress = projects.filter((p) => p.status === 'in-progress' && inProgressOnHome.includes(p.slug));
 /** Everything not already shown in "Selected work" or "In progress". */
 export const more = projects.filter((p) => !featured.includes(p) && !inProgress.includes(p));
