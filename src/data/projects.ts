@@ -448,7 +448,7 @@ export const projects: Project[] = [
     kind: 'Android app and API',
     status: 'in-progress',
     statusNote:
-      'All seven build phases are complete, with 474 API tests and 116 Android unit tests passing. The API is being deployed to Render with a Neon Postgres database, and the signed APK will be published on GitHub.',
+      'Version 1.0.0 is out for Android, running against the live API on Render with a Neon Postgres database. All seven build phases are complete, with 474 API tests and 116 Android unit tests passing.',
     role: 'Sole developer',
     stack: [
       'Kotlin',
@@ -469,6 +469,10 @@ export const projects: Project[] = [
       'Automations on a weekday schedule or a secret webhook, and drafted from a plain-language description',
       'Envelope-encrypted API keys, rotating refresh tokens and full-text search across imported chats',
     ],
+    download: {
+      label: 'Download for Android',
+      href: 'https://github.com/ray100-art/Orchestrator/releases/latest/download/Orchestrator.apk',
+    },
     repos: [{ label: 'Source', href: gh('Orchestrator') }],
     sections: [
       {
