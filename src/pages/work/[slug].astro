@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import RepoLinks from '../../components/RepoLinks.astro';
+import TicketDemo from '../../components/TicketDemo.astro';
 import { withPage, type Project } from '../../data/projects';
 
 export const getStaticPaths = (() =>
@@ -59,7 +60,7 @@ const statusLabel: Record<Project['status'], string> = {
         <div>
           <dt>Links</dt>
           <dd>
-            {p.live && <a href={p.live}>Live site</a>}
+            {p.live && <a href={p.live}>{p.liveLabel ?? 'Live site'}</a>}
             {p.download && <a href={p.download.href}>{p.download.label}</a>}
             <RepoLinks repos={p.repos} />
           </dd>
@@ -80,6 +81,8 @@ const statusLabel: Record<Project['status'], string> = {
         </a>
       )
     }
+
+    {p.demo && <TicketDemo />}
 
     <article class="case-body">
       <p class="summary">{p.summary}</p>

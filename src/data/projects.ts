@@ -36,6 +36,10 @@ export interface Project {
   category?: string;
   highlights?: string[];
   live?: string;
+  /** Button text for the live link when it isn't a website, e.g. "Try the demo". */
+  liveLabel?: string;
+  /** Show the interactive in-browser demo on the project's page. */
+  demo?: boolean;
   /** Direct download, e.g. an Android APK. */
   download?: { label: string; href: string };
   repos: Repo[];
@@ -211,6 +215,67 @@ export const projects: Project[] = [
         heading: 'Hosting and limits',
         body: [
           'Runs on Render free with a per-client rate limit of ten requests a minute, so a public demo cannot drain the API key. The server sleeps when idle, so the first request can take up to a minute.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ticket-operations',
+    category: 'Automation · n8n',
+    blurb: 'Every support ticket, from first report to resolution: urgent issues go straight to the incident team, deadlines are watched and the right team is alerted.',
+    name: 'Ticket Operations',
+    tagline: 'Support-ticket automation on n8n',
+    kind: 'Workflow automation',
+    status: 'live',
+    role: 'Sole developer: workflows, database, tests and documentation',
+    stack: ['n8n', 'PostgreSQL', 'PL/pgSQL', 'JavaScript', 'Docker Compose', 'GitHub Actions'],
+    summary:
+      'Five n8n workflows that run a support desk on their own. A new ticket is checked, marked urgent or standard and sent to the right team. Agents acknowledge, resolve and reopen it, deadlines are watched, alerts go to Slack, Microsoft Teams or a team inbox, and a shift report is put together every morning.',
+    highlights: [
+      'A request sent twice creates one ticket, not two, and an alert that fails is retried and never lost.',
+      'Deadline breaches are recorded exactly once, even when a ticket is resolved and reopened between checks.',
+      'Automated tests run on PostgreSQL 13, 16 and 17 on every push, and the full lifecycle was run end to end on n8n Cloud.',
+    ],
+    live: '/work/ticket-operations/#demo',
+    liveLabel: 'Try the demo',
+    demo: true,
+    noSleepNote: true,
+    repos: [{ label: 'Source', href: gh('n8n-ticket-operations') }],
+    image: {
+      src: '/img/ticket-operations.webp',
+      alt: 'The notification delivery workflow in n8n after a real run: six alerts claimed, routed to the team inbox, a webhook and a paused queue, then settled',
+    },
+    sections: [
+      {
+        heading: 'The problem',
+        body: [
+          "Support teams rarely let customers down because a problem is hard to fix. They let them down in the gaps: a report lands in the wrong queue, an outage waits behind password resets, a deadline passes and nobody notices, or the alert that should have woken someone up quietly fails to send.",
+          'I wanted an automation that closes those gaps, and that stays correct when things go wrong: a sender retries a request, a worker stops halfway, or Slack is down for an hour.',
+        ],
+      },
+      {
+        heading: 'What it does',
+        points: [
+          'Intake: a secured webhook takes new tickets and customer replies. Outages, and anything affecting 10 or more people, are urgent and go to Incident response. Billing goes to Billing, degraded service to Technical support, and the rest to the Service desk.',
+          'Lifecycle: agents acknowledge a ticket (taking ownership), resolve it, and reopen it if the problem comes back. Anything else, such as resolving a ticket nobody has picked up, is refused.',
+          'Deadlines: urgent tickets must be acknowledged within 15 minutes and resolved within 4 hours, standard ones within 2 and 24 hours. Reopening starts a fresh clock.',
+          'Alerts: each team can have its own Slack, Microsoft Teams or other webhook, or use a built-in team inbox. A team can be paused during an outage and its alerts are held, not dropped.',
+          'Shift report: every morning a summary of open and overdue tickets, alerts still waiting and alerts that failed.',
+        ],
+      },
+      {
+        heading: 'Decisions worth explaining',
+        body: [
+          'Every request carries an event ID, and the ticket change and the record of that event are saved together. If the same request arrives again, the original answer is sent back and nothing changes. If an ID is reused with different data, the request is rejected.',
+          "An alert is written in the same database transaction as the ticket change, so a saved change always has its alert (the transactional outbox pattern). A delivery worker takes a five-minute lease on each alert and only the current holder can mark it done. Failed sends wait longer each time, and after five failures the alert is set aside for a person to check and replay, instead of disappearing.",
+          'The database holds the business rules; n8n handles the triggers, routing and calls to Slack and Teams. That keeps the rules testable on their own, and either side can change without weakening the other.',
+          'The app connects with a least-privilege database role. It can run the workflows but cannot change where alerts are sent or replay failed ones.',
+        ],
+      },
+      {
+        heading: 'About the demo',
+        body: [
+          'The demo above runs in your browser and follows the same rules as the real workflows, so you can try it without an account. The real system runs on n8n with PostgreSQL. Its deadline check and alert delivery run every 15 minutes; the demo sends alerts straight away and lets you skip time forward instead.',
         ],
       },
     ],

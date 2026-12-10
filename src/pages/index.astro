@@ -35,8 +35,8 @@ const capabilities: { area: string; text: string; examples: [string, string][] }
   },
   {
     area: 'Automation',
-    text: 'WhatsApp chatbots for businesses, data pipelines, and builds that test and deploy themselves.',
-    examples: [['CryptoBot data pipeline', pageFor('cryptobot')], ["This site's CI/CD", 'https://github.com/ray100-art/ray100-art.github.io/actions']],
+    text: 'Workflow automation in n8n, WhatsApp chatbots for businesses, data pipelines, and builds that test and deploy themselves.',
+    examples: [['Ticket Operations', pageFor('ticket-operations')], ['CryptoBot data pipeline', pageFor('cryptobot')]],
   },
   {
     area: 'Mobile and web',
@@ -58,7 +58,8 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
         <p class="role">Full-stack software engineer, AI and ML. Polyglot across web, mobile, desktop and systems. Based in Nairobi, open to remote roles.</p>
         <p class="lede">
           I build complete products: AI assistants whose output is checked before anyone sees it, machine-learning
-          research tested on data it has never seen, chatbots that run a business's WhatsApp, Android and React Native
+          research tested on data it has never seen, workflow automations that run a support desk, chatbots that run a
+          business's WhatsApp, Android and React Native
           apps, and web platforms with M-Pesa payments and live updates.
         </p>
         <div class="cta">
@@ -71,7 +72,7 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
         </div>
       </div>
       <dl class="glance" aria-label="At a glance">
-        <div><dt>Live projects</dt><dd>6 you can open and try, <a href="#work">listed below</a></dd></div>
+        <div><dt>Live projects</dt><dd>7 you can open and try, <a href="#work">listed below</a></dd></div>
         <div><dt>Languages</dt><dd>Python, Java, Kotlin, TypeScript, JavaScript, C, C++, SQL, PHP, Prolog, Bash</dd></div>
         <div>
           <dt>Experience</dt>
@@ -144,7 +145,7 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
                 ))}
               </ul>
               <div class="actions">
-                <a class="btn btn-primary btn-sm" href={p.live}>Open live site</a>
+                <a class="btn btn-primary btn-sm" href={p.live}>{p.liveLabel ?? 'Open live site'}</a>
                 {p.download && <a class="btn btn-sm" href={p.download.href}>{p.download.label} <span class="btn-meta">APK</span></a>}
                 <a href={pageFor(p.slug)}>How it works</a>
               </div>
