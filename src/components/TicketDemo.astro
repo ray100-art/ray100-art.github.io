@@ -172,7 +172,14 @@
   let lastCreate: CreateRequest | null = null;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const clock = (t: number) => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const time = (t: number) => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  /** A time, with "tomorrow" or the weekday when it isn't on the demo clock's current day. */
+  const clock = (t: number) => {
+    const day = (x: number) => new Date(x).toDateString();
+    if (day(t) === day(now)) return time(t);
+    if (day(t) === day(now + 1440 * MIN)) return `${time(t)} tomorrow`;
+    return `${time(t)} ${new Date(t).toLocaleDateString([], { weekday: 'short' })}`;
+  };
   const esc = (s: string) =>
     s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
   const left = (due: number) => {
@@ -385,7 +392,7 @@
   }
 
   function render() {
-    nowEl.textContent = clock(now);
+    nowEl.textContent = time(now);
 
     const list = [...tickets.values()].reverse();
     ticketsEl.innerHTML = list.length
