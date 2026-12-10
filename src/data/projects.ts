@@ -43,6 +43,8 @@ export interface Project {
   disclaimer?: string;
   /** Projects with sections get their own page at /work/<slug>/. */
   sections?: Section[];
+  /** Set true for projects that don't use Render (e.g. Netlify + Supabase): suppress the "first load" sleep note. */
+  noSleepNote?: boolean;
 }
 
 const gh = (repo: string) => `https://github.com/ray100-art/${repo}`;
@@ -457,6 +459,7 @@ export const projects: Project[] = [
       'Row-level security on every table: shoppers only ever see their own orders, addresses and reviews, and admin actions are checked inside the database.',
       'Every stock change is logged as a movement, and cancelled or returned orders put stock back automatically.',
     ],
+    noSleepNote: true,
     live: 'https://sokonikenya.netlify.app',
     download: { label: 'Download for Android', href: 'https://github.com/ray100-art/SokoniApp/releases/latest/download/Sokoni.apk' },
     repos: [{ label: 'Source', href: gh('SokoniApp') }],

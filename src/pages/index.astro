@@ -152,7 +152,7 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
                 <RepoLinks repos={p.repos} />
               </p>
               <p class="note">
-                {p.disclaimer && <>{p.disclaimer} </>}Free hosting: the first load can take up to a minute.
+                {p.disclaimer && <>{p.disclaimer} </>}{!p.noSleepNote && 'Free hosting: the first load can take up to a minute.'}
               </p>
             </div>
           </article>
