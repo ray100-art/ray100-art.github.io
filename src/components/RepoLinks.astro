@@ -1,5 +1,6 @@
 ---
 import type { Repo } from '../data/projects';
+import { contact } from '../data/projects';
 
 interface Props {
   repos: Repo[];
@@ -13,9 +14,9 @@ const privateCount = repos.filter((r) => r.private).length;
 {
   repos.map((r) =>
     r.private ? (
-      <span class="private" title="This repository is private. Source available on request.">
-        {privateCount > 1 ? `${r.label} (private)` : 'Private repository'}
-      </span>
+      <a href={`mailto:${contact.email}`} class="private" title="Private repository — email to request access">
+        {privateCount > 1 ? `${r.label} (private)` : 'Source on request'}
+      </a>
     ) : (
       <a href={r.href}>{r.label}</a>
     ),
