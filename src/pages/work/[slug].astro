@@ -1,4 +1,5 @@
 ---
+import AppPanel from '../../components/AppPanel.astro';
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import RepoLinks from '../../components/RepoLinks.astro';
@@ -79,6 +80,14 @@ const statusLabel: Record<Project['status'], string> = {
             style={`view-transition-name: shot-${p.slug}`}
           />
         </a>
+      )
+    }
+
+    {
+      !p.image && p.panel && (
+        <div class="shot case-shot">
+          <AppPanel name={p.name} panel={p.panel} slug={p.slug} />
+        </div>
       )
     }
 

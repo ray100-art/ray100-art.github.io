@@ -1,0 +1,73 @@
+---
+/** Stands in for a screenshot: the app's name and a few plain facts, in the site's own type. */
+interface Props {
+  name: string;
+  slug: string;
+  panel: { eyebrow: string; rows: { label: string; value: string }[] };
+}
+const { name, slug, panel } = Astro.props;
+---
+
+<div class="app-panel" style={`view-transition-name: shot-${slug}`}>
+  <span class="app-panel-eyebrow">{panel.eyebrow}</span>
+  <p class="app-panel-name">{name}</p>
+  <dl>
+    {
+      panel.rows.map((row) => (
+        <div>
+          <dt>{row.label}</dt>
+          <dd>{row.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>
+
+<style>
+  .app-panel {
+    aspect-ratio: 16 / 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: clamp(20px, 5%, 48px);
+    background: var(--bg-2);
+    color: var(--ink);
+  }
+  .app-panel-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .app-panel-name {
+    margin: 0 0 clamp(8px, 3%, 22px);
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: clamp(6px, 1.6%, 12px);
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(96px, 30%) 1fr;
+    gap: 12px;
+    padding-top: clamp(6px, 1.6%, 12px);
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--muted);
+    padding-top: 2px;
+  }
+  dd {
+    margin: 0;
+    font-size: clamp(14px, 1.5vw, 16px);
+    color: var(--ink-2);
+  }
+</style>

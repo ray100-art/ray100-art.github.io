@@ -44,6 +44,8 @@ export interface Project {
   download?: { label: string; href: string };
   repos: Repo[];
   image?: { src: string; alt: string };
+  /** Shown in place of a screenshot until one exists: a label and a few facts about the app. */
+  panel?: { eyebrow: string; rows: { label: string; value: string }[] };
   disclaimer?: string;
   /** Projects with sections get their own page at /work/<slug>/. */
   sections?: Section[];
@@ -446,7 +448,7 @@ export const projects: Project[] = [
     name: 'Orchestrator',
     tagline: 'Chat, agents and automations across AI providers, from your phone',
     kind: 'Android app and API',
-    status: 'in-progress',
+    status: 'live',
     statusNote:
       'Version 1.0.0 is out for Android, running against the live API on Render with a Neon Postgres database. All seven build phases are complete, with 474 API tests and 116 Android unit tests passing.',
     role: 'Sole developer',
@@ -469,6 +471,15 @@ export const projects: Project[] = [
       'Automations on a weekday schedule or a secret webhook, and drafted from a plain-language description',
       'Envelope-encrypted API keys, rotating refresh tokens and full-text search across imported chats',
     ],
+    panel: {
+      eyebrow: 'Android app · v1.0.0',
+      rows: [
+        { label: 'Chat', value: 'Claude, ChatGPT and Gemini on your own keys' },
+        { label: 'Agents', value: 'MCP tools, approvals and token budgets' },
+        { label: 'Teams', value: 'A lead agent hands work to up to ten others' },
+        { label: 'Automations', value: 'Weekday schedules and secret webhooks' },
+      ],
+    },
     download: {
       label: 'Download for Android',
       href: 'https://github.com/ray100-art/Orchestrator/releases/latest/download/Orchestrator.apk',
@@ -683,9 +694,9 @@ export const projects: Project[] = [
   },
 ];
 
-export const featured = projects.filter((p) => p.status === 'live' && p.image);
+export const featured = projects.filter((p) => p.status === 'live' && (p.image || p.panel));
 /** Unfinished work shown on the home page; the rest stays in the "More projects" table. */
-const inProgressOnHome = ['orchestrator', 'scoutbridge', 'cryptobot'];
+const inProgressOnHome = ['scoutbridge', 'cryptobot'];
 export const inProgress = projects.filter((p) => p.status === 'in-progress' && inProgressOnHome.includes(p.slug));
 /** Everything not already shown in "Selected work" or "In progress". */
 export const more = projects.filter((p) => !featured.includes(p) && !inProgress.includes(p));
