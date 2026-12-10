@@ -75,7 +75,7 @@ a:hover { color: var(--accent-ink); text-decoration-thickness: 2px; }
 
 /* Intro */
 .intro { padding: 88px 0 64px; }
-.intro .headshot { display: block; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: center top; margin-bottom: 24px; border: 3px solid var(--line); }
+.intro .headshot { display: block; width: 160px; height: 160px; border-radius: 50%; object-fit: cover; object-position: center top; margin-bottom: 24px; border: 3px solid var(--line); }
 .intro h1 { font-size: clamp(34px, 4.6vw, 48px); }
 .intro .role { margin: 8px 0 28px; font-size: 18px; color: var(--muted); }
 .intro .lede { max-width: 660px; font-size: 20px; line-height: 1.55; color: var(--ink-2); }
