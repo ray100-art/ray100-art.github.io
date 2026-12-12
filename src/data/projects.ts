@@ -53,7 +53,7 @@ export interface Project {
   noSleepNote?: boolean;
 }
 
-const gh = (repo: string) => `https://github.com/ray100-art/${repo}`;
+const gh = (repo: string) => `https://github.com/briandungu/${repo}`;
 
 export const projects: Project[] = [
   {
@@ -482,7 +482,7 @@ export const projects: Project[] = [
     },
     download: {
       label: 'Download for Android',
-      href: 'https://github.com/ray100-art/Orchestrator/releases/latest/download/Orchestrator.apk',
+      href: 'https://github.com/briandungu/Orchestrator/releases/latest/download/Orchestrator.apk',
     },
     repos: [{ label: 'Source', href: gh('Orchestrator') }],
     sections: [
@@ -587,7 +587,7 @@ export const projects: Project[] = [
     ],
     noSleepNote: true,
     live: 'https://sokonikenya.netlify.app',
-    download: { label: 'Download for Android', href: 'https://github.com/ray100-art/SokoniApp/releases/latest/download/Sokoni.apk' },
+    download: { label: 'Download for Android', href: 'https://github.com/briandungu/SokoniApp/releases/latest/download/Sokoni.apk' },
     repos: [{ label: 'Source', href: gh('SokoniApp') }],
     image: { src: '/img/sokoni.webp', alt: 'Sokoni shop home page with categories, flash deals and product cards' },
     sections: [
@@ -729,8 +729,8 @@ export const projects: Project[] = [
     status: 'live',
     stack: ['Astro', 'TypeScript', 'CSS'],
     summary: 'Static pages generated from one typed data file, deployed to GitHub Pages by a GitHub Actions workflow.',
-    live: 'https://ray100-art.github.io',
-    repos: [{ label: 'Source', href: gh('ray100-art.github.io') }],
+    live: 'https://briandungu.github.io',
+    repos: [{ label: 'Source', href: gh('briandungu.github.io') }],
   },
 ];
 
@@ -747,6 +747,6 @@ export const contact = {
   phone: '+254 113 544 825',
   whatsapp: 'https://wa.me/254113544825',
   linkedin: 'https://www.linkedin.com/in/brian-ndung-u-7a0a31345/',
-  github: 'https://github.com/ray100-art',
+  github: 'https://github.com/briandungu',
   cv: '/Brian-Ndungu-CV.pdf',
 } as const;

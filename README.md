@@ -1,6 +1,6 @@
 # Brian Ndung'u · Portfolio
 
-Personal site, live at **https://ray100-art.github.io/**.
+Personal site, live at **https://briandungu.github.io/**.
 
 ## What's on it
 
@@ -44,4 +44,4 @@ npm run build    # type-check and build to dist/
 
 ## Contact
 
-[Email](mailto:ndungub058@gmail.com) · [LinkedIn](https://www.linkedin.com/in/brian-ndung-u-7a0a31345/) · [GitHub](https://github.com/ray100-art)
+[Email](mailto:ndungub058@gmail.com) · [LinkedIn](https://www.linkedin.com/in/brian-ndung-u-7a0a31345/) · [GitHub](https://github.com/briandungu)

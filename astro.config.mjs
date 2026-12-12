@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://ray100-art.github.io',
+  site: 'https://briandungu.github.io',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
 });

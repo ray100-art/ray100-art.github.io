@@ -12,7 +12,7 @@ const person = {
   '@type': 'Person',
   name: "Brian Ndung'u",
   jobTitle: 'Software Engineer',
-  url: 'https://ray100-art.github.io/',
+  url: 'https://briandungu.github.io/',
   email: `mailto:${contact.email}`,
   address: { '@type': 'PostalAddress', addressCountry: 'KE' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Chuka University' },
@@ -329,7 +329,7 @@ const hasPage = (p: (typeof projects)[number]) => Boolean(p.sections?.length);
           <li><span>Email</span><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
           <li><span>Phone / WhatsApp</span><a href={contact.whatsapp}>{contact.phone}</a></li>
           <li><span>LinkedIn</span><a href={contact.linkedin}>brian-ndung-u</a></li>
-          <li><span>GitHub</span><a href={contact.github}>ray100-art</a></li>
+          <li><span>GitHub</span><a href={contact.github}>briandungu</a></li>
         </ul>
       </div>
       <form id="contact-form" action="https://formspree.io/f/mojkkyqn" method="POST">

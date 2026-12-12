@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { title, description, path, image = '/og-image.png', current = 'home' } = Astro.props;
-const site = Astro.site ?? new URL('https://ray100-art.github.io');
+const site = Astro.site ?? new URL('https://briandungu.github.io');
 const canonical = new URL(path, site).href;
 const ogImage = new URL(image, site).href;
 const home = current === 'home' ? '' : '/';
@@ -72,7 +72,7 @@ const year = new Date().getFullYear();
           <a href={`mailto:${contact.email}`}>Email</a>
           <a href={contact.github}>GitHub</a>
           <a href={contact.linkedin}>LinkedIn</a>
-          <a href="https://github.com/ray100-art/ray100-art.github.io">Site source</a>
+          <a href="https://github.com/briandungu/briandungu.github.io">Site source</a>
         </span>
       </div>
     </footer>
