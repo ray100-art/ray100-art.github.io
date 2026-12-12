@@ -135,7 +135,7 @@ export const projects: Project[] = [
     live: 'https://trainsmart-fronted.vercel.app',
     repos: [
       { label: 'API source', href: gh('trainsmart-backend') },
-      { label: 'Web source', href: gh('trainsmart-fronted') },
+      { label: 'Web source', href: gh('trainsmart-frontend') },
     ],
     image: { src: '/img/trainsmart.webp', alt: 'TrainSMART public certificate verification page' },
     disclaimer:
@@ -304,8 +304,8 @@ export const projects: Project[] = [
     ],
     live: 'https://dripkenya.netlify.app',
     repos: [
-      { label: 'API source', href: gh('DRIP---ECOMMERCE-BACKEND') },
-      { label: 'Web source', href: gh('DRIP--ECOMMERCE-FRONTED') },
+      { label: 'API source', href: gh('drip-store-backend') },
+      { label: 'Web source', href: gh('drip-store-frontend') },
     ],
     image: { src: '/img/drip.webp', alt: 'DRIP online store home page with fashion, electronics and shoe categories' },
     sections: [
