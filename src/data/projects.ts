@@ -618,18 +618,58 @@ export const projects: Project[] = [
     ],
   },
 
-  // More projects
   {
     slug: 'devapex',
+    category: 'Company website · Motion design',
+    blurb: 'The website for my software company: eight practice areas, scroll-driven motion, a WebGL hero and validated quote forms.',
     name: 'DevApex Technologies',
-    tagline: 'Company website',
+    tagline: 'Website for a Nairobi software company',
     kind: 'Website',
-    status: 'complete',
-    stack: ['Next.js 16', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL'],
+    status: 'live',
+    role: 'Founder and sole developer: design, front end, server code and hosting',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Motion', 'WebGL', 'Prisma', 'PostgreSQL', 'Zod'],
     summary:
-      'Website for a Kenyan software company, scoring 100 in Lighthouse for accessibility, SEO and best practices. An admin area with a leads CRM is planned.',
+      'The website for DevApex Technologies, a software company I am starting in Nairobi. It presents eight practice areas, from software development and workflow automation to data and AI, cybersecurity and cloud, with case studies, a quote form and a contact form. It scores 100 in Lighthouse for accessibility, SEO and best practices.',
+    highlights: [
+      'A plain-WebGL wave field behind the hero that waits until the browser is idle and freezes itself if it cannot hold 30 frames a second.',
+      'Featured work is a pinned scroll showcase on desktop and a stacked list on phones; all motion turns off for visitors who ask for reduced motion.',
+      'Quote and contact forms run as server actions, validated with Zod, including a Kenyan phone number check and a spam honeypot.',
+    ],
+    live: 'https://devapextechnologies.netlify.app',
     repos: [{ label: 'Source', href: gh('DevApex-Technologies') }],
+    image: {
+      src: '/img/devapex.webp',
+      alt: 'DevApex Technologies home page with the headline "Replace spreadsheets and guesswork with systems your team trusts" beside an M-Pesa collections dashboard',
+    },
+    noSleepNote: true,
+    sections: [
+      {
+        heading: 'What I built',
+        points: [
+          'Home, services, work, process, about, contact, quote, privacy and terms pages, with a Services mega menu covering all eight practice areas.',
+          'Case studies written for clients, with a visual for each project and private source marked as available on request.',
+          'Quote and contact forms that check every field on the server and save enquiries to PostgreSQL through Prisma.',
+          'Generated sitemap, robots file, Open Graph images and a web app manifest.',
+        ],
+      },
+      {
+        heading: 'Decisions worth explaining',
+        body: [
+          'I wanted the site to feel as fluid as the best SaaS sites without becoming slow. Motion is loaded lazily, every animated part is a small client component, and the rest of each page is rendered on the server.',
+          'The WebGL hero only starts when the browser is idle, refuses to run on software rendering, and stops if the first second and a half drops below 30 frames a second, so slower phones get a still background instead of a stutter.',
+          'Strict security headers, including a Content Security Policy, are set for every page.',
+        ],
+      },
+      {
+        heading: 'Hosting',
+        body: [
+          'The site is deployed on Netlify from the main branch of the repository.',
+        ],
+      },
+    ],
   },
+
+  // More projects
   {
     slug: 'school-records',
     name: 'School Record Management',
